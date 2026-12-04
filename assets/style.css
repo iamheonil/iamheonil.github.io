@@ -254,3 +254,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 
 .project strong { color: var(--text); }
+
+/* github chart */
+.gh-chart { display: block; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; overflow-x: auto; }
+.gh-chart img { display: block; width: 100%; min-width: 640px; height: auto; }
+.gh-chart:hover { border-color: var(--accent); }
