@@ -1,46 +1,192 @@
 ---
 layout: default
-robots: noindex
 ---
-
-<!--<div class="main-post-list">-->
-
-  <ul class="timeline">
-    
-    {% for project in site.data.projects %}
-
-      <li class="timeline-inverted">
-        <div class="timeline-image">
-          <img class="img-me" src="{{ project.img | prepend: site.baseurl }}" alt="">
-        </div>
-        <div class="timeline-panel">
-          <div class="timeline-heading">
-            <h4><a href="https://github.com/{{ project.gh_user }}/{{ project.repo }}" target="_blank">{{ project.name }}</a></h4>
-          </div>
-          <div class="timeline-body">
-            {% if project.desc %}
-              {{ project.desc | markdownify }}
-            {% else %}
-            <div repotext="{{ project.repo }}">
-              <span class="desc"></div>
-            </div>
-            {% endif %}
-            <div user="{{ project.gh_user }}" repo="{{ project.repo }}" class="ghbtn" style="margin-top: 10px;">
-              <a target="_blank" href="https://github.com/{{ project.gh_user }}/{{ project.repo }}/stargazers"><i class="fa fa-star"></i><span class="star"> ...</span></a>&emsp;&emsp;
-              <a target="_blank" href="https://github.com/{{ project.gh_user }}/{{ project.repo }}/network"><i class="fa fa-code-fork"></i><span class="fork"> ...</span></a>&emsp;&emsp;
-              <a target="_blank" href="https://github.com/{{ project.gh_user }}/{{ project.repo }}/watchers"><i class="far fa-eye"></i><span class="watchers"> ...</span></a>
-              <div style="height: 10px;"></div>
-          </div>
-        </div>
-      </li>
-    {% endfor %}
-    <!--
-    <li class="timeline-inverted">
-      <div class="timeline-image">
-        <img class="user-image" src="{{site.baseurl}}{{ site.timeline-img }}" alt="">
-      </div>
-    </li> -->
+<section class="hero wrap" id="top">
+  <p class="eyebrow">Java 백엔드 개발자 · 경력 6년</p>
+  <h1>김헌일입니다.<br>원인을 끝까지 좁히고,<br>반복되는 일은 도구로 없앱니다.</h1>
+  <p class="hero-sub">
+    Spring 기반 SI·SM 프로젝트에서 공공기관과 대학 행정시스템을 6년간 만들고 운영했습니다.
+    맡은 기능은 화면, 서버, 쿼리, 배포까지 직접 끝내고, 지금은 Claude Code로 팀이 개발하는 방식을 바꾸는 일에 집중하고 있습니다.
+  </p>
+  <ul class="links">
+    <li><a href="mailto:{{ site.author.email }}">✉️ {{ site.author.email }}</a></li>
+    <li><a href="https://github.com/{{ site.author.github }}">GitHub</a></li>
+    <li><a href="{{ site.author.blog }}">기술 블로그</a></li>
   </ul>
+</section>
 
-<!--</div>-->
+<section class="section wrap" id="strengths">
+  <div class="section-head">
+    <h2>잘하는 것</h2>
+    <p>숫자는 모두 실제 작업 기록에서 가져왔습니다. 자세한 과정은 각 사례 페이지에 있습니다.</p>
+  </div>
 
+  <div class="strengths">
+    <article class="card">
+      <h3>AI가 일할 환경을 만듭니다</h3>
+      <p>AI에게 코드를 맡기기 전에, 지켜야 할 규칙과 검사 방법부터 만듭니다. 판정은 기계로, 판단은 사람이 합니다.</p>
+      <div class="ba">
+        <div class="ba-row"><span class="ba-before">표준 준수 확인 방법 없음</span><span class="ba-arrow">→</span><span class="ba-after">약 3분</span></div>
+        <p class="ba-cap">화면 2,610개 · Service 1,474개 · 매퍼 424개 전수 점검</p>
+      </div>
+      <a class="more" href="{{ '/cases/standards-checker/' | relative_url }}">표준 점검 도구와 화면 생성 스킬 →</a>
+    </article>
+
+    <article class="card">
+      <h3>보안 구멍을 원인부터 전수로 막습니다</h3>
+      <p>지적받은 한 곳만 고치지 않습니다. 왜 뚫렸는지 찾고, 같은 구조를 가진 곳을 끝까지 따라가 함께 막습니다.</p>
+      <div class="ba">
+        <div class="ba-row"><span class="ba-before">빈 검증값이 통과되던 구조</span><span class="ba-arrow">→</span><span class="ba-after">3일</span></div>
+        <p class="ba-cap">첨부 기능 320개를 화면부터 쿼리까지 추적해 조치</p>
+      </div>
+      <a class="more" href="{{ '/cases/attachment-download/' | relative_url }}">첨부파일 다운로드 취약점 →</a>
+    </article>
+
+    <article class="card">
+      <h3>멈추면 안 되는 결제·접수를 맡습니다</h3>
+      <p>하드코딩된 채 남겨진 사이트를 인수해, 멈추면 안 되는 접수와 결제부터 살리고 결제 모듈을 새로 붙였습니다.</p>
+      <div class="ba">
+        <div class="ba-row"><span class="ba-before">접수·결제 오류 문의</span><span class="ba-arrow">→</span><span class="ba-after">1/10 수준</span></div>
+        <p class="ba-cap">토스페이먼츠 직접 연동, 자격증별 응시 자격 확인 로직 구현</p>
+      </div>
+      <a class="more" href="{{ '/cases/toss-payments/' | relative_url }}">하드코딩 사이트 인수와 결제 연동 →</a>
+    </article>
+
+    <article class="card">
+      <h3>반복되는 수작업을 없앱니다</h3>
+      <p>사람이 손으로 하다 실수가 나는 일은 자동화합니다. 배포 누락도, 매번 반복되는 조회도 구조를 바꿔 없앴습니다.</p>
+      <div class="ba">
+        <div class="ba-row"><span class="ba-before">배포 약 10분</span><span class="ba-arrow">→</span><span class="ba-after">1~2분</span></div>
+        <p class="ba-cap">명령 한 번으로 배포, 반영 누락이 사라짐</p>
+      </div>
+      <a class="more" href="{{ '/cases/ant-deploy/' | relative_url }}">Ant 배포 자동화 →</a>
+    </article>
+  </div>
+</section>
+
+<section class="section wrap" id="cases">
+  <div class="section-head">
+    <h2>사례</h2>
+    <p>문제, 원인, 고른 방법, 결과 순서로 정리했습니다.</p>
+  </div>
+  <ul class="case-list">
+    {% assign cases = site.cases | sort: "order" %}
+    {% for c in cases %}
+    <li class="case-item">
+      <a href="{{ c.url | relative_url }}">
+        <span class="ci-meta">{{ c.project }} · {{ c.period }}</span>
+        <span class="ci-title">{{ c.title }}</span>
+        <span class="ci-sum">{{ c.summary }}</span>
+        <span class="ci-hl">{{ c.highlight }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section wrap" id="experience">
+  <div class="section-head">
+    <h2>경력</h2>
+    <p>총 6년</p>
+  </div>
+
+  <div class="company">
+    <div class="company-head">
+      <h3>(주)토마토시스템 <span class="role">교육사업부 주임</span></h3>
+      <span class="period">2023.09 ~ 재직 중</span>
+    </div>
+
+    <div class="project">
+      <h4>전북대학교 차세대 행정시스템(JUMP) 고도화</h4>
+      <span class="period">2026.10 ~ 현재</span>
+      <p>채용, 협약, 부서평가, 학술활동지원 등 대학 행정 업무 개발과 운영</p>
+      <ul>
+        <li>개발표준 문서 23개를 <strong>규칙 1,627건</strong>으로 정리하고, <strong>화면 2,610개를 약 3분</strong> 만에 전수 점검하는 도구 제작 <a href="{{ '/cases/standards-checker/' | relative_url }}">사례 →</a></li>
+        <li>신규 화면 개발 절차를 Claude Code 스킬로 만들고, 표준 검사를 <strong>한 명령 8초</strong>로 간소화 <a href="{{ '/cases/standards-checker/' | relative_url }}">사례 →</a></li>
+        <li>첨부파일 다운로드 취약점: <strong>첨부 기능 320개</strong>를 화면부터 쿼리까지 추적해 <strong>3일 안에</strong> 조치 <a href="{{ '/cases/attachment-download/' | relative_url }}">사례 →</a></li>
+        <li>로그인 이메일 2차 인증과 인증 우회 차단 구현, 지원자 <strong>Controller 41개</strong>에 본인 확인 적용 <a href="{{ '/cases/recruit-auth/' | relative_url }}">사례 →</a></li>
+        <li>직원채용 파트 설계 담당 (화면 약 50개). 교원채용을 바탕으로 지원자 사이트 주요 화면을 <strong>약 2주</strong> 만에 전환</li>
+        <li>전환 중 학위 검색 쿼리의 괄호 누락을 찾아, <strong>8,442건</strong>이 섞여 나오던 검색 결과를 <strong>113건</strong>으로 바로잡음</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <h4>전북대학교 차세대 행정시스템(JUMP) 구축</h4>
+      <span class="period">2025.06 ~ 2026.09</span>
+      <p>채용, 협약, 부서평가 파트 담당. 구축과 고도화를 합쳐 담당 화면 <strong>약 250개</strong></p>
+      <ul>
+        <li>오픈 시기 <strong>한 달 가까이</strong> 현장에 상주하며, 오류 원인을 개발 결함·데이터 문제·설계 결정 사항으로 나눠 바로 전달</li>
+        <li>개발 전에 설계서의 빠진 부분과 맞지 않는 부분을 정리해 설계자와 한 번에 확인</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <h4>경희사이버대학교 차세대 행정시스템 구축</h4>
+      <span class="period">2023.10 ~ 2024.11</span>
+      <p>시설, 총무, 채용 파트 개발</p>
+      <ul>
+        <li>소규모 업무는 DB 구조부터 직접 설계하고, 행정 업무 규칙과 데이터 흐름을 정리해 개발</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="company">
+    <div class="company-head">
+      <h3>(주)아이웍스인터렉티브 <span class="role">기술개발사업부 주임</span></h3>
+      <span class="period">2020.10 ~ 2023.05</span>
+    </div>
+
+    <div class="project">
+      <h4>국민체력 100 사이트 리뉴얼</h4>
+      <span class="period">2023.01 ~ 2023.04</span>
+      <ul>
+        <li>검색 엔진 없이 DB만으로, 측정 결과에 맞춘 운동 추천 구조를 설계하고 조회 쿼리의 중첩 조건과 불필요한 조인을 정리</li>
+        <li>체력측정 데이터 계산 로직 개발</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <h4>체육지도자 연수 사이트 리뉴얼</h4>
+      <span class="period">2022.01 ~ 2022.04</span>
+      <ul>
+        <li>토스 결제를 전체 자격증 접수로 넓히고 자격증별 응시 자격 확인 로직 구현, 접수·결제 오류 문의 <strong>1/10 수준</strong> <a href="{{ '/cases/toss-payments/' | relative_url }}">사례 →</a></li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <h4>국민체육진흥공단(KSPO) 통합 유지보수 및 신규 개발</h4>
+      <span class="period">2020.10 ~ 2022.12</span>
+      <p>한국스포츠정책과학원, 소마미술관, 올림픽파크텔 등 6개 사이트</p>
+      <ul>
+        <li>수작업 배포를 Apache Ant로 자동화해 <strong>약 10분 → 1~2분</strong>, <strong>반영 누락 제거</strong> <a href="{{ '/cases/ant-deploy/' | relative_url }}">사례 →</a></li>
+        <li>메인 첫 로딩 지연을 스케줄러와 JSON 파일로 해결, 접속 시 <strong>간행물 조회를 없앰</strong> <a href="{{ '/cases/main-page-scheduler/' | relative_url }}">사례 →</a></li>
+        <li>하드코딩된 체육지도자 연수 사이트를 인수해 토스페이먼츠 결제를 처음부터 연동 <a href="{{ '/cases/toss-payments/' | relative_url }}">사례 →</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="skills">
+  <div class="section-head">
+    <h2>기술</h2>
+  </div>
+  <dl class="skills">
+    <dt>Backend</dt><dd><ul class="chips"><li>Java</li><li>Spring Framework</li></ul></dd>
+    <dt>Database</dt><dd><ul class="chips"><li>Oracle</li><li>Tibero</li></ul></dd>
+    <dt>Frontend</dt><dd><ul class="chips"><li>JSP</li><li>Thymeleaf</li><li>eXBuilder6</li></ul></dd>
+    <dt>DevOps</dt><dd><ul class="chips"><li>Jenkins</li><li>Kubernetes</li><li>Git</li><li>SVN</li></ul></dd>
+    <dt>AI</dt><dd><ul class="chips"><li>Claude Code</li></ul></dd>
+  </dl>
+</section>
+
+<section class="section wrap" id="education">
+  <div class="section-head">
+    <h2>학력 · 교육 · 기타</h2>
+  </div>
+  <ul class="plain">
+    <li><strong>서일대학교</strong> 소프트웨어공학과 전문학사<span class="period">2014.03 ~ 2020.02</span></li>
+    <li><strong>KH정보교육원</strong> [NCS] UIUX엔지니어링 및 응용SW엔지니어링 양성과정<span class="period">2020.01 ~ 2020.09</span></li>
+    <li>일본어 일상회화 (오사카 워킹홀리데이 약 6개월)<span class="period">2018.12 ~ 2019.05</span></li>
+    <li>해군 병장 만기전역<span class="period">2015.01 ~ 2016.12</span></li>
+  </ul>
+</section>

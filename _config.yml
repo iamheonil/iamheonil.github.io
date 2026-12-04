@@ -1,41 +1,34 @@
-# Site settings
-title: Kim Heonil
-description: 'Heonil Resume'
-url: 'https://heonil.tistory.com'
-baseurl: ''
-profilepic: '/images/heonil.png'
-#bkimage: '/images/4NB4.gif'
-bkimage: '/images/CZk.gif'
-#google_analytics: UA-XXXXXX-X
-font_awesome: '635adbd374.js'
+title: 김헌일 · Java 백엔드 개발자
+description: 문제의 원인을 끝까지 좁히고, 반복되는 일은 도구로 없애는 6년차 Java 백엔드 개발자 김헌일의 포트폴리오
+url: https://iamheonil.github.io
+baseurl: ""
+lang: ko
 
 author:
-  name: 'Kim Heonil'
+  name: 김헌일
   email: iamheonil@gmail.com
-  #twitter_username: thomzuehlke
-  facebook_username: heonil
-  github_username:  iamheonil
-  instagram_username:  he0nil
-  #linkedin_username:  thomas-zühlke-889182165
-  #meetup_name: Azure-Meetup-Rostock-MV
+  github: iamheonil
+  blog: https://heonil.tistory.com
 
-# Build settings
-destination: _site
 markdown: kramdown
-highlighter: rouge
-
-sass:
-    sass_dir: _sass
-    style: compressed
-
 kramdown:
-  # use Github Flavored Markdown
   input: GFM
-  # do not replace newlines by <br>s
   hard_wrap: false
 
-#plugins: ['jekyll-paginate']
-exclude: ['README.md', 'screenshot-overview.png']
+collections:
+  cases:
+    output: true
+    permalink: /cases/:name/
 
-# http
-Origin: https://iamheonil.github.io
+defaults:
+  - scope:
+      path: ""
+      type: cases
+    values:
+      layout: case
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

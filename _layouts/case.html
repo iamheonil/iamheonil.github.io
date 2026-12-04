@@ -1,0 +1,53 @@
+---
+layout: default
+---
+{% assign cases = site.cases | sort: "order" %}
+{% for c in cases %}{% if c.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
+{% assign prev_i = idx | minus: 1 %}
+{% assign next_i = idx | plus: 1 %}
+
+<article class="case wrap">
+  <a class="back" href="{{ '/#cases' | relative_url }}">← 사례 목록</a>
+
+  <header class="case-head">
+    <p class="eyebrow">{{ page.project }} · {{ page.period }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.summary }}</p>
+    {% if page.stack %}
+    <ul class="chips">{% for s in page.stack %}<li>{{ s }}</li>{% endfor %}</ul>
+    {% endif %}
+  </header>
+
+  {% if page.tldr %}
+  <section class="tldr" aria-label="요약">
+    {% for t in page.tldr %}
+    <div class="tldr-item">
+      <span class="tldr-label">{{ t.label }}</span>
+      <p>{{ t.text }}</p>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if page.metrics %}
+  <section class="metrics" aria-label="결과 수치">
+    {% for m in page.metrics %}
+      {% include metric.html m=m %}
+    {% endfor %}
+    {% if page.metrics_note %}<p class="metrics-note">{{ page.metrics_note }}</p>{% endif %}
+  </section>
+  {% endif %}
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  <nav class="case-nav" aria-label="다른 사례">
+    {% if prev_i >= 0 %}{% assign p = cases[prev_i] %}
+      <a class="case-nav-prev" href="{{ p.url | relative_url }}"><span>이전 사례</span>{{ p.title }}</a>
+    {% else %}<span></span>{% endif %}
+    {% if next_i < cases.size %}{% assign n = cases[next_i] %}
+      <a class="case-nav-next" href="{{ n.url | relative_url }}"><span>다음 사례</span>{{ n.title }}</a>
+    {% endif %}
+  </nav>
+</article>

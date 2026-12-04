@@ -1,0 +1,23 @@
+{% assign m = include.m %}
+<div class="metric">
+  <p class="metric-label">{{ m.label }}</p>
+  {% if m.before and m.after %}
+    {% if m.before > m.after %}{% assign maxv = m.before %}{% else %}{% assign maxv = m.after %}{% endif %}
+    {% assign bw = m.before | times: 100.0 | divided_by: maxv %}
+    {% assign aw = m.after | times: 100.0 | divided_by: maxv %}
+    {% if aw < 2 %}{% assign aw = 2 %}{% endif %}
+    <div class="bar-row">
+      <span class="bar-tag">전</span>
+      <span class="bar bar-before" style="--w: {{ bw }}%"></span>
+      <span class="bar-val">{{ m.before_text | default: m.before }}</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-tag">후</span>
+      <span class="bar bar-after" style="--w: {{ aw }}%"></span>
+      <span class="bar-val strong">{{ m.after_text | default: m.after }}</span>
+    </div>
+  {% else %}
+    <p class="metric-big">{{ m.value }}</p>
+  {% endif %}
+  {% if m.note %}<p class="metric-note">{{ m.note }}</p>{% endif %}
+</div>
