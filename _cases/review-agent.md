@@ -1,5 +1,5 @@
 ---
-order: 1.5
+order: 0.5
 title: 회사에서 못 붙이는 AI를 밖에서 다시 만든 Spring PR 리뷰 에이전트
 project: 개인 프로젝트
 period: 2026.12 ~
