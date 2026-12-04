@@ -253,27 +253,4 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .case-nav-next { grid-column: 1; }
 }
 
-/* about */
-.about-list { margin: 0 0 22px; padding-left: 20px; font-size: 16.5px; }
-.about-list li { margin: 8px 0; }
-.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.principle { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
-.principle span { display: block; color: var(--accent); font-weight: 750; font-size: 13px; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
-.principle p { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.6; }
-.principle strong { display: block; color: var(--text); font-size: 15.5px; margin-bottom: 4px; }
 .project strong { color: var(--text); }
-@media (max-width: 720px) { .principles { grid-template-columns: 1fr; } }
-
-/* print / PDF */
-@media print {
-  :root, :root[data-theme="dark"] {
-    --bg: #fff; --surface: #fff; --surface-2: #f4f4f4; --text: #111; --muted: #333; --faint: #666;
-    --line: #ddd; --accent: #1f6f5c; --accent-soft: #eef5f2; --before: #ccc; --shadow: none;
-  }
-  .topbar, .theme-toggle, .footer, .links li:last-child, .more, .project li a, #cases { display: none !important; }
-  body { font-size: 12.5px; }
-  .hero { padding: 0 0 16px; }
-  .section { padding: 18px 0; }
-  .card, .principle, .project { break-inside: avoid; }
-  a { color: inherit; }
-}

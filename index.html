@@ -4,29 +4,15 @@ layout: default
 <section class="hero wrap" id="top">
   <p class="eyebrow">Java 백엔드 개발자 · 경력 6년</p>
   <h1>김헌일입니다.<br>원인을 끝까지 좁히고,<br>반복되는 일은 도구로 없앱니다.</h1>
-  <p class="hero-sub">공공기관과 대학 행정시스템을 6년간 만들고 운영한 Spring 개발자입니다. 지금은 Claude Code로 팀이 개발하는 방식을 바꾸고 있습니다.</p>
+  <p class="hero-sub">
+    Spring 기반 SI·SM 프로젝트에서 공공기관과 대학 행정시스템을 6년간 만들고 운영했습니다.
+    맡은 기능은 화면, 서버, 쿼리, 배포까지 직접 끝내고, 지금은 Claude Code로 팀이 개발하는 방식을 바꾸는 일에 집중하고 있습니다.
+  </p>
   <ul class="links">
     <li><a href="mailto:{{ site.author.email }}">✉️ {{ site.author.email }}</a></li>
     <li><a href="https://github.com/{{ site.author.github }}">GitHub</a></li>
     <li><a href="{{ site.author.blog }}">기술 블로그</a></li>
-    <li><a href="#" onclick="window.print();return false;">PDF로 저장</a></li>
   </ul>
-</section>
-
-<section class="section wrap" id="about">
-  <div class="section-head">
-    <h2>소개</h2>
-  </div>
-  <ul class="about-list">
-    <li>Spring 기반 SI·SM 프로젝트에서 <strong>공공기관과 대학 행정시스템</strong>을 6년간 구축하고 운영했습니다. 채용, 결제·접수, 협약, 평가처럼 업무 규칙이 복잡한 영역을 주로 맡았습니다.</li>
-    <li>맡은 기능은 <strong>업무 규칙 정리부터 화면, 서버, 쿼리, 배포까지</strong> 직접 끝냅니다. 설계자가 업무를 잘 모르는 영역은 설계도 직접 맡았습니다.</li>
-    <li>요즘은 <strong>Claude Code로 팀의 개발 방식을 바꾸는 일</strong>에 집중합니다. AI에게 맡기기 전에 규칙과 검사 기준부터 만듭니다.</li>
-  </ul>
-  <div class="principles">
-    <div class="principle"><span>01</span><p><strong>원인을 끝까지 좁힙니다.</strong> 지적받은 한 곳만 고치지 않고, 같은 구조를 가진 곳을 전부 찾아 함께 고칩니다.</p></div>
-    <div class="principle"><span>02</span><p><strong>반복되는 일은 도구로 없앱니다.</strong> 사람이 매번 확인하다 실수가 나는 일은 자동화합니다.</p></div>
-    <div class="principle"><span>03</span><p><strong>저장까지 해 보고 끝냅니다.</strong> 검사 통과가 아니라, 실제 사용 순서대로 동작하는 걸 확인해야 완료입니다.</p></div>
-  </div>
 </section>
 
 <section class="section wrap" id="strengths">
@@ -76,6 +62,26 @@ layout: default
       <a class="more" href="{{ '/cases/ant-deploy/' | relative_url }}">Ant 배포 자동화 →</a>
     </article>
   </div>
+</section>
+
+<section class="section wrap" id="cases">
+  <div class="section-head">
+    <h2>사례</h2>
+    <p>문제, 원인, 고른 방법, 결과 순서로 정리했습니다.</p>
+  </div>
+  <ul class="case-list">
+    {% assign cases = site.cases | sort: "order" %}
+    {% for c in cases %}
+    <li class="case-item">
+      <a href="{{ c.url | relative_url }}">
+        <span class="ci-meta">{{ c.project }} · {{ c.period }}</span>
+        <span class="ci-title">{{ c.title }}</span>
+        <span class="ci-sum">{{ c.summary }}</span>
+        <span class="ci-hl">{{ c.highlight }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
 </section>
 
 <section class="section wrap" id="experience">
@@ -158,26 +164,6 @@ layout: default
       </ul>
     </div>
   </div>
-</section>
-
-<section class="section wrap" id="cases">
-  <div class="section-head">
-    <h2>사례</h2>
-    <p>문제, 원인, 고른 방법, 결과 순서로 정리했습니다.</p>
-  </div>
-  <ul class="case-list">
-    {% assign cases = site.cases | sort: "order" %}
-    {% for c in cases %}
-    <li class="case-item">
-      <a href="{{ c.url | relative_url }}">
-        <span class="ci-meta">{{ c.project }} · {{ c.period }}</span>
-        <span class="ci-title">{{ c.title }}</span>
-        <span class="ci-sum">{{ c.summary }}</span>
-        <span class="ci-hl">{{ c.highlight }}</span>
-      </a>
-    </li>
-    {% endfor %}
-  </ul>
 </section>
 
 <section class="section wrap" id="skills">
