@@ -7,6 +7,7 @@ layout: default
   <p class="hero-sub">
     6년 동안 공공기관과 대학의 행정 시스템을 Spring으로 만들고 운영했습니다.
     맡은 기능은 화면부터 서버, 쿼리, 배포까지 혼자 끝냅니다. 요즘은 AI로 팀이 더 빠르고 정확하게 개발하는 방법을 만들고 있습니다.
+    다만 정해진 사람만 쓰는 폐쇄망 시스템만 만들어 와서, 이제는 많은 사람이 쓰는 서비스에서 트래픽을 직접 다뤄 보고 싶습니다.
   </p>
   <ul class="links">
     <li><a href="mailto:{{ site.author.email }}">✉️ {{ site.author.email }}</a></li>
@@ -72,6 +73,19 @@ layout: default
       <a class="more" href="{{ '/cases/ant-deploy/' | relative_url }}">Ant 배포 자동화 →</a>
     </article>
   </div>
+</section>
+
+<section class="section wrap" id="next">
+  <div class="section-head">
+    <h2>다음에 하고 싶은 일</h2>
+    <p>왜 더 큰 서비스로 가려는지, 그 전에 무엇을 해 보고 있는지 적었습니다.</p>
+  </div>
+  <article class="card card-wide">
+    <h3>많은 사람이 동시에 쓰는 서비스에서 트래픽을 다뤄 보고 싶습니다 <span class="tag">개인 프로젝트</span></h3>
+    <p>6년 동안 만든 시스템은 모두 공공기관과 대학 안에서 정해진 사람만 쓰는 시스템이었습니다. 원인을 끝까지 찾고 빠짐없이 막는 기본기는 쌓았지만, 사람이 몰릴 때 서비스가 어떻게 버티는지는 겪어 보지 못했습니다. 그래서 사용자가 많은 서비스를 가진 회사에서 이 부분을 직접 맡고 싶습니다.</p>
+    <p>그 전에 혼자 쓰던 급등주 알림 봇을 여러 사람이 보는 웹 서비스로 옮기며 연습하고 있습니다. 봇이 웹 때문에 멈추지 않게 나누고, 캐시부터 붙이기보다 알림 유입과 응답 시간을 먼저 볼 수 있는 관리자 화면을 만들었습니다. 부하 테스트는 아직이라 숫자는 적지 않았습니다.</p>
+    <a class="more" href="{{ '/cases/surge-alimi/' | relative_url }}">급등주 알리미 →</a>
+  </article>
 </section>
 
 <section class="section wrap" id="cases">
