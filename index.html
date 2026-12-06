@@ -114,7 +114,7 @@ layout: default
         <li>개발표준 문서 23개를 <strong>규칙 1,627건</strong>으로 정리하고, <strong>화면 2,610개를 약 3분</strong> 만에 모두 검사하는 도구 제작 <a href="{{ '/cases/standards-checker/' | relative_url }}">사례 →</a></li>
         <li>새 화면 만드는 순서를 AI 스킬로 만들고, 규칙 검사를 <strong>명령 한 번, 8초</strong>로 줄임 <a href="{{ '/cases/standards-checker/' | relative_url }}">사례 →</a></li>
         <li>남의 첨부파일이 받아지던 문제: <strong>첨부 기능 320개</strong>를 화면부터 쿼리까지 따라가 <strong>3일 안에</strong> 막음 <a href="{{ '/cases/attachment-download/' | relative_url }}">사례 →</a></li>
-        <li>로그인에 이메일 2차 인증을 붙이고 인증을 건너뛰는 길을 막음, 지원자 <strong>Controller 41개</strong>에 본인 확인 적용 <a href="{{ '/cases/recruit-auth/' | relative_url }}">사례 →</a></li>
+        <li>보안점검에서 남의 지원서를 볼 수 있다는 지적을 받아 지원자 <strong>Controller 41개</strong>에 본인 확인 적용. AI로 비밀번호를 마구 넣어 보는 공격에 대비해 이메일 2차 인증도 구현(배포 전) <a href="{{ '/cases/recruit-auth/' | relative_url }}">사례 →</a></li>
         <li>직원채용 파트 설계 담당 (화면 약 50개). 교원채용을 바탕으로 지원자 사이트 주요 화면을 <strong>약 2주</strong> 만에 전환</li>
         <li>전환 중 학위 검색 쿼리의 괄호 누락을 찾아, <strong>8,442건</strong>이 섞여 나오던 검색 결과를 <strong>113건</strong>으로 바로잡음</li>
       </ul>
@@ -135,7 +135,7 @@ layout: default
       <span class="period">2023.10 ~ 2024.11</span>
       <p>시설, 총무, 채용 파트 개발</p>
       <ul>
-        <li>소규모 업무는 DB 구조부터 직접 설계하고, 행정 업무 규칙과 데이터 흐름을 정리해 개발</li>
+        <li>화면은 사내 도구로 빨리 만들 수 있었기 때문에, 행정 업무 규칙과 데이터 흐름을 이해하는 데 시간을 썼음. 소규모 업무는 DB 구조부터 직접 설계</li>
       </ul>
     </div>
   </div>
@@ -150,8 +150,8 @@ layout: default
       <h4>국민체력 100 사이트 리뉴얼</h4>
       <span class="period">2023.01 ~ 2023.04</span>
       <ul>
-        <li>검색 엔진 없이 DB만으로, 측정 결과에 맞춘 운동 추천 구조를 설계하고 조회 쿼리의 중첩 조건과 불필요한 조인을 정리</li>
-        <li>체력측정 데이터 계산 로직 개발</li>
+        <li>검색 엔진 없이 DB만으로 측정 결과에 맞는 운동을 추천해야 해서, 운동을 그룹으로 묶고 측정 결과에 맞는 그룹만 고르는 구조로 설계</li>
+        <li>이 조합 조회가 가장 느려서, 쿼리의 중첩 조건과 불필요한 조인을 정리</li>
       </ul>
     </div>
 
