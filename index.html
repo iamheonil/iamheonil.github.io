@@ -19,7 +19,7 @@ layout: default
 <section class="section wrap" id="strengths">
   <div class="section-head">
     <h2>일하는 방식</h2>
-    <p>운영 중 발견한 문제를 원인과 영향 범위까지 확인하고, 수정한 뒤 다시 점검합니다.</p>
+    <p>어떤 문제가 있었고 무엇을 바꿨는지, 전후 숫자와 함께 적었습니다.</p>
   </div>
 
   <div class="strengths">
@@ -44,16 +44,6 @@ layout: default
     </article>
 
     <article class="card">
-      <h3>첨부파일 확인값이 실제 화면까지 전달되는지 추적했습니다</h3>
-      <p>서버에는 확인 절차가 있었지만 값이 비어 있으면 통과하고 있었습니다. 화면부터 조회 쿼리까지 첨부 기능을 따라가며 값이 빠진 곳을 확인했습니다.</p>
-      <div class="ba">
-        <div class="ba-row"><span class="ba-before">남의 첨부파일이 받아지던 문제</span><span class="ba-arrow">→</span><span class="ba-after">3일</span></div>
-        <p class="ba-cap">첨부 기능 320개를 점검하고 3일 안에 수정</p>
-      </div>
-      <a class="more" href="{{ '/cases/attachment-download/' | relative_url }}">첨부파일 다운로드 취약점 →</a>
-    </article>
-
-    <article class="card">
       <h3>접수 중인 사이트의 결제를 우선 안정시켰습니다</h3>
       <p>코드에 값이 묶여 있던 연수 사이트를 맡아 접수와 결제부터 정리했습니다. 이후 리뉴얼 때 토스페이먼츠 결제와 자격증별 응시 자격 확인을 적용했습니다.</p>
       <div class="ba">
@@ -61,6 +51,16 @@ layout: default
         <p class="ba-cap">토스페이먼츠를 직접 연결하고, 자격증마다 다른 응시 자격 확인을 만듦</p>
       </div>
       <a class="more" href="{{ '/cases/toss-payments/' | relative_url }}">넘겨받은 사이트의 결제 살리기 →</a>
+    </article>
+
+    <article class="card">
+      <h3>꺼져 있던 지원서 본인 확인을 다시 켰습니다</h3>
+      <p>남의 지원서를 볼 수 있다는 보안점검 지적을 받고 보니, 본인 확인 코드가 메뉴 설정 때문에 사실상 꺼져 있었습니다. 설정과 상관없이 항상 확인하도록 바꾸고 지원자 화면 전체에 적용했습니다.</p>
+      <div class="ba">
+        <div class="ba-row"><span class="ba-before">남의 지원서 조회 가능</span><span class="ba-arrow">→</span><span class="ba-after">41개 적용</span></div>
+        <p class="ba-cap">지원자 Controller 41개, 129곳에 본인 확인 적용 후 실기 테스트</p>
+      </div>
+      <a class="more" href="{{ '/cases/recruit-auth/' | relative_url }}">지원서 본인 확인과 이메일 인증 →</a>
     </article>
 
     <article class="card">
@@ -128,7 +128,7 @@ layout: default
       <a href="{{ '/cases/surge-alimi/' | relative_url }}">
         <span class="ci-meta">개인 프로젝트 · 개발 중</span>
         <span class="ci-title">급등주 알리미</span>
-        <span class="ci-sum">트래픽을 직접 다뤄 보려고 혼자 쓰던 급등주 알림 봇을 웹 서비스로 옮겼습니다. k6로 부하를 걸어 DB 커넥션 대기 병목을 캐시로 풀고, 600 TPS에서 앱이 멈추던 가상 스레드 교착을 고쳤습니다.</span>
+        <span class="ci-sum">트래픽을 직접 다뤄 보려고 혼자 쓰던 급등주 알림 봇을 웹 서비스로 옮기고, 부하 테스트로 병목을 찾아 고친 기록입니다.</span>
         <span class="ci-hl">400 TPS p95 11.2초 → 36.7ms</span>
       </a>
     </li>
@@ -208,7 +208,7 @@ layout: default
       <h4>체육지도자 연수 사이트 리뉴얼</h4>
       <span class="period">2022.01 ~ 2022.04</span>
       <ul>
-        <li>토스 결제를 전체 자격증 접수로 넓히고 자격증별 응시 자격 확인 로직 구현, 접수·결제 오류 문의 <strong>1/10 수준</strong> <a href="{{ '/cases/toss-payments/' | relative_url }}">사례 →</a></li>
+        <li>값이 코드에 박혀 있던 사이트를 넘겨받아 토스페이먼츠 결제를 직접 연결하고, 리뉴얼 때 전체 자격증 접수와 자격증별 응시 자격 확인으로 넓혀 접수·결제 오류 문의 <strong>1/10 수준</strong> <a href="{{ '/cases/toss-payments/' | relative_url }}">사례 →</a></li>
       </ul>
     </div>
 
@@ -219,7 +219,6 @@ layout: default
       <ul>
         <li>손으로 하던 배포를 Apache Ant로 자동화해 <strong>약 10분 → 1~2분</strong>, <strong>빠뜨리는 파일 없앰</strong> <a href="{{ '/cases/ant-deploy/' | relative_url }}">사례 →</a></li>
         <li>느리던 메인 화면을 새벽에 미리 만든 JSON 파일로 바꿔, 접속할 때 <strong>간행물 조회를 없앰</strong> <a href="{{ '/cases/main-page-scheduler/' | relative_url }}">사례 →</a></li>
-        <li>값이 코드에 박혀 있던 체육지도자 연수 사이트를 넘겨받아 토스페이먼츠 결제를 처음부터 연결 <a href="{{ '/cases/toss-payments/' | relative_url }}">사례 →</a></li>
       </ul>
     </div>
   </div>
@@ -230,10 +229,11 @@ layout: default
     <h2>기술</h2>
   </div>
   <dl class="skills">
-    <dt>Backend</dt><dd><ul class="chips"><li>Java</li><li>Spring Framework</li><li>Spring Boot</li></ul></dd>
+    <dt>Backend</dt><dd><ul class="chips"><li>Java</li><li>Spring Framework</li><li>Spring Boot</li><li>JPA</li></ul></dd>
     <dt>Database</dt><dd><ul class="chips"><li>Oracle</li><li>Tibero</li><li>PostgreSQL</li></ul></dd>
     <dt>Frontend</dt><dd><ul class="chips"><li>JSP</li><li>Thymeleaf</li><li>eXBuilder6</li><li>React</li></ul></dd>
-    <dt>DevOps</dt><dd><ul class="chips"><li>Jenkins</li><li>Kubernetes</li><li>Docker</li><li>Git</li><li>SVN</li></ul></dd>
+    <dt>DevOps</dt><dd><ul class="chips"><li>Jenkins</li><li>Kubernetes(PaaS 배포)</li><li>Docker</li><li>Git</li><li>SVN</li></ul></dd>
+    <dt>관측</dt><dd><ul class="chips"><li>Prometheus</li><li>Grafana</li><li>k6</li></ul></dd>
     <dt>AI</dt><dd><ul class="chips"><li>Claude Code</li><li>Spring AI(RAG)</li><li>Ollama</li></ul></dd>
   </dl>
 </section>
