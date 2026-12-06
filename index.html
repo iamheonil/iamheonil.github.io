@@ -3,11 +3,11 @@ layout: default
 ---
 <section class="hero wrap" id="top">
   <p class="eyebrow">Java 백엔드 개발자 · 경력 6년</p>
-  <h1>폐쇄망의 SI 개발자가,<br>이제 AI가 일하는 구조를 설계합니다.</h1>
+  <h1>공공기관과 대학의 시스템을<br>만들고 운영해 온 백엔드 개발자입니다.</h1>
   <p class="hero-sub">
-    6년 동안 공공기관과 대학의 행정 시스템을 Spring으로 만들고 운영했습니다.
-    맡은 기능은 화면부터 서버, 쿼리, 배포까지 혼자 끝냅니다. 요즘은 AI로 팀이 더 빠르고 정확하게 개발하는 방법을 만들고 있습니다.
-    다만 정해진 사람만 쓰는 폐쇄망 시스템만 만들어 와서, 이제는 많은 사람이 쓰는 서비스에서 트래픽을 직접 다뤄 보고 싶습니다.
+    Java와 Spring으로 공공기관과 대학의 행정 시스템을 개발하고 운영해 왔습니다.
+    문제가 생기면 화면부터 서버와 쿼리까지 살피고, 영향 범위를 확인해 수정한 뒤 다시 점검합니다.
+    다음에는 더 많은 사람이 쓰는 서비스에서 트래픽과 운영 문제를 다뤄 보고 싶습니다.
   </p>
   <ul class="links">
     <li><a href="mailto:{{ site.author.email }}">✉️ {{ site.author.email }}</a></li>
@@ -18,44 +18,44 @@ layout: default
 
 <section class="section wrap" id="strengths">
   <div class="section-head">
-    <h2>잘하는 것</h2>
-    <p>숫자는 모두 실제 작업 기록에 있는 값입니다. 어떻게 했는지는 각 사례 페이지에 적었습니다.</p>
+    <h2>일하는 방식</h2>
+    <p>운영 중 발견한 문제를 원인과 영향 범위까지 확인하고, 수정한 뒤 다시 점검합니다.</p>
   </div>
 
   <div class="strengths">
     <article class="card card-wide">
-      <h3>AI를 서비스에 붙이고, AI의 답이 맞는지 코드로 확인합니다 <span class="tag">개인 프로젝트</span></h3>
-      <p>PR을 올리면 팀 규칙 문서에서 관련 규칙을 찾아, 어긴 곳을 PR 댓글로 알려 주는 리뷰 에이전트를 만들어 제 저장소에서 쓰고 있습니다. 처음엔 AI가 엉뚱한 줄을 자주 짚어서, 그 답을 코드로 한 번 더 확인하게 바꿨습니다.</p>
+      <h3>PR 리뷰 에이전트가 지적한 줄을 다시 확인했습니다</h3>
+      <p>개인 저장소에서 PR 리뷰 에이전트를 쓰다 보니, 처음에는 관련 없는 줄을 지적하는 일이 있었습니다. 지적을 변경된 줄과 규칙에 대조해 다시 확인하도록 고쳤습니다.</p>
       <div class="ba">
         <div class="ba-row"><span class="ba-before">잘못된 지적 13건</span><span class="ba-arrow">→</span><span class="ba-after">4건</span></div>
-        <p class="ba-cap">시험용 PR 10개로 직접 잰 값 · 인터넷 없이 내 PC 모델로도 동작</p>
+        <p class="ba-cap">같은 샘플 PR 10개를 보완 전·후에 측정 · 로컬 모델로 실행</p>
       </div>
       <a class="more" href="{{ '/cases/review-agent/' | relative_url }}">Spring PR 리뷰 에이전트 →</a>
     </article>
 
     <article class="card">
-      <h3>AI에게 일을 맡기기 전에 규칙부터 만듭니다</h3>
-      <p>AI가 만든 화면이 팀 규칙을 지키는지 확인할 방법이 없었습니다. 그래서 규칙을 정리하고, 기계로 가릴 수 있는 건 프로그램이 자동으로 검사하게 했습니다.</p>
+      <h3>프로젝트 표준을 기존 화면에서도 확인할 수 있게 했습니다</h3>
+      <p>기존 점검 도구는 프로젝트에서 정한 표준을 확인하지 못했습니다. 문서에 흩어진 규칙을 정리하고, 기계로 확인할 수 있는 항목을 검사 프로그램에 옮겼습니다.</p>
       <div class="ba">
         <div class="ba-row"><span class="ba-before">확인할 방법 없음</span><span class="ba-arrow">→</span><span class="ba-after">약 3분</span></div>
-        <p class="ba-cap">화면 2,610개, Service 1,474개, 매퍼 424개를 한 번에 검사</p>
+        <p class="ba-cap">기계 판정 규칙으로 화면 2,610개 등을 165초 동안 점검</p>
       </div>
       <a class="more" href="{{ '/cases/standards-checker/' | relative_url }}">표준 점검 도구와 화면 생성 스킬 →</a>
     </article>
 
     <article class="card">
-      <h3>뚫린 한 곳만 막지 않고, 같은 구멍을 전부 찾아 막습니다</h3>
-      <p>지적받은 곳만 고치면 같은 구조의 다른 곳이 남습니다. 왜 뚫렸는지 먼저 찾고, 같은 문제가 있는 곳을 끝까지 따라가 함께 막습니다.</p>
+      <h3>첨부파일 확인값이 실제 화면까지 전달되는지 추적했습니다</h3>
+      <p>서버에는 확인 절차가 있었지만 값이 비어 있으면 통과하고 있었습니다. 화면부터 조회 쿼리까지 첨부 기능을 따라가며 값이 빠진 곳을 확인했습니다.</p>
       <div class="ba">
         <div class="ba-row"><span class="ba-before">남의 첨부파일이 받아지던 문제</span><span class="ba-arrow">→</span><span class="ba-after">3일</span></div>
-        <p class="ba-cap">첨부 기능 320개를 화면부터 쿼리까지 하나씩 따라가 막음</p>
+        <p class="ba-cap">첨부 기능 320개를 점검하고 3일 안에 수정</p>
       </div>
       <a class="more" href="{{ '/cases/attachment-download/' | relative_url }}">첨부파일 다운로드 취약점 →</a>
     </article>
 
     <article class="card">
-      <h3>멈추면 안 되는 결제와 접수를 맡습니다</h3>
-      <p>값이 전부 코드에 박힌 채 남겨진 사이트를 넘겨받았습니다. 접수와 결제부터 먼저 살리고, 결제 모듈은 새로 붙였습니다.</p>
+      <h3>접수 중인 사이트의 결제를 우선 안정시켰습니다</h3>
+      <p>코드에 값이 묶여 있던 연수 사이트를 맡아 접수와 결제부터 정리했습니다. 이후 리뉴얼 때 토스페이먼츠 결제와 자격증별 응시 자격 확인을 적용했습니다.</p>
       <div class="ba">
         <div class="ba-row"><span class="ba-before">접수·결제 오류 문의</span><span class="ba-arrow">→</span><span class="ba-after">1/10 수준</span></div>
         <p class="ba-cap">토스페이먼츠를 직접 연결하고, 자격증마다 다른 응시 자격 확인을 만듦</p>
@@ -64,8 +64,8 @@ layout: default
     </article>
 
     <article class="card">
-      <h3>반복되는 수작업을 없앱니다</h3>
-      <p>사람이 매번 손으로 하면 언젠가 빠뜨립니다. 배포할 때 파일을 빠뜨리던 일도, 접속할 때마다 반복되던 조회도 방식을 바꿔 없앴습니다.</p>
+      <h3>배포할 때 빠뜨리는 파일을 줄였습니다</h3>
+      <p>컴파일부터 서버 재시작까지 사람이 순서대로 하던 배포를 팀장과 함께 Ant 스크립트로 묶었습니다. 명령 한 번으로 배포하게 바꿨습니다.</p>
       <div class="ba">
         <div class="ba-row"><span class="ba-before">배포 약 10분</span><span class="ba-arrow">→</span><span class="ba-after">1~2분</span></div>
         <p class="ba-cap">명령 한 번으로 배포, 빠뜨리는 파일이 없어짐</p>
@@ -81,21 +81,22 @@ layout: default
     <p>왜 더 큰 서비스로 가려는지, 그 전에 무엇을 해 보고 있는지 적었습니다.</p>
   </div>
   <article class="card card-wide">
-    <h3>많은 사람이 동시에 쓰는 서비스에서 트래픽을 다뤄 보고 싶습니다 <span class="tag">개인 프로젝트</span></h3>
-    <p>6년 동안 만든 시스템은 모두 공공기관과 대학 안에서 정해진 사람만 쓰는 시스템이었습니다. 원인을 끝까지 찾고 빠짐없이 막는 기본기는 쌓았지만, 사람이 몰릴 때 서비스가 어떻게 버티는지는 겪어 보지 못했습니다. 그래서 사용자가 많은 서비스를 가진 회사에서 이 부분을 직접 맡고 싶습니다.</p>
-    <p>그 전에 혼자 쓰던 급등주 알림 봇을 여러 사람이 보는 웹 서비스로 옮기며 연습하고 있습니다. 봇이 웹 때문에 멈추지 않게 나누고, 캐시부터 붙이기보다 알림 유입과 응답 시간을 먼저 볼 수 있는 관리자 화면을 만들었습니다. 부하 테스트는 아직이라 숫자는 적지 않았습니다.</p>
+    <h3>사용자가 늘어도 안정적으로 동작하는 서비스를 맡고 싶습니다</h3>
+    <p>지금까지는 공공기관과 대학에서 정해진 이용자가 쓰는 시스템을 개발했습니다. 다음에는 사용자가 늘 때 서비스가 어떻게 버티는지 직접 확인하고, 트래픽과 운영 문제를 해결하는 일을 맡고 싶습니다.</p>
+    <p>그 경험을 준비하며 혼자 쓰던 주식 알림 봇을 웹 서비스로 옮기고 있습니다. 알림 수신과 화면 제공을 나누고, 알림 유입과 방문 현황, 응답 시간을 볼 수 있는 관리자 화면을 만들었습니다. 부하 테스트 전이라 성능 수치는 아직 적지 않았습니다.</p>
     <a class="more" href="{{ '/cases/surge-alimi/' | relative_url }}">급등주 알리미 →</a>
   </article>
 </section>
 
 <section class="section wrap" id="cases">
   <div class="section-head">
-    <h2>사례</h2>
-    <p>어떤 문제가 있었고, 왜 생겼고, 어떻게 풀었는지 순서대로 적었습니다.</p>
+    <h2>실무 사례</h2>
+    <p>업무 중 어떤 문제가 있었는지, 원인을 어떻게 찾았고 수정 후 무엇을 확인했는지 정리했습니다.</p>
   </div>
   <ul class="case-list">
     {% assign cases = site.cases | sort: "order" %}
     {% for c in cases %}
+    {% unless c.project == "개인 프로젝트" %}
     <li class="case-item">
       <a href="{{ c.url | relative_url }}">
         <span class="ci-meta">{{ c.project }} · {{ c.period }}</span>
@@ -104,7 +105,41 @@ layout: default
         <span class="ci-hl">{{ c.highlight }}</span>
       </a>
     </li>
+    {% endunless %}
     {% endfor %}
+  </ul>
+</section>
+
+<section class="section wrap" id="side-projects">
+  <div class="section-head">
+    <h2>개인 프로젝트</h2>
+    <p>업무에서 생긴 질문을 개인 프로젝트로 이어가거나, 직접 써보고 싶은 서비스를 만들고 있습니다.</p>
+  </div>
+  <ul class="case-list">
+    <li class="case-item">
+      <a href="{{ '/cases/review-agent/' | relative_url }}">
+        <span class="ci-meta">개인 프로젝트 · 개발 중</span>
+        <span class="ci-title">Spring PR 리뷰 에이전트</span>
+        <span class="ci-sum">인터넷이 제한된 환경에서도 쓸 수 있도록 로컬 모델을 지원합니다. AI의 지적을 변경된 코드와 규칙에 다시 대조해, 샘플 PR 10개에서 잘못된 지적을 13건에서 4건으로 줄였습니다.</span>
+        <span class="ci-hl">잘못된 지적 13건 → 4건</span>
+      </a>
+    </li>
+    <li class="case-item">
+      <a href="{{ '/cases/surge-alimi/' | relative_url }}">
+        <span class="ci-meta">개인 프로젝트 · 개발 중</span>
+        <span class="ci-title">급등주 알리미</span>
+        <span class="ci-sum">혼자 텔레그램으로 받던 미국 소형주 알림을 웹에서 모아보고 싶어 시작했습니다. 봇 이벤트를 저장하고, 새 알림은 SSE 피드로 보내며, 티커별 기록을 볼 수 있게 만들고 있습니다.</span>
+        <span class="ci-hl">사례 보기 →</span>
+      </a>
+    </li>
+    <li class="case-item">
+      <a href="https://github.com/iamheonil/liar-game" target="_blank" rel="noopener">
+        <span class="ci-meta">개인 프로젝트</span>
+        <span class="ci-title">LIAR · 온라인 라이어 게임</span>
+        <span class="ci-sum">친구들이 링크로 모여 플레이하는 브라우저 게임입니다. 라이어의 정체와 제시어가 본인에게 미리 노출되지 않도록 서버가 게임 상태와 개인 메시지를 나눠 관리합니다.</span>
+        <span class="ci-hl">GitHub 저장소 ↗</span>
+      </a>
+    </li>
   </ul>
 </section>
 
@@ -125,10 +160,10 @@ layout: default
       <span class="period">2026.10 ~ 현재</span>
       <p>채용, 협약, 부서평가, 학술활동지원 등 대학 행정 업무 개발과 운영</p>
       <ul>
-        <li>개발표준 문서 23개를 <strong>규칙 1,627건</strong>으로 정리하고, <strong>화면 2,610개를 약 3분</strong> 만에 모두 검사하는 도구 제작 <a href="{{ '/cases/standards-checker/' | relative_url }}">사례 →</a></li>
+        <li>개발표준 문서 23개를 <strong>규칙 1,627건</strong>으로 정리하고, 기계 판정 규칙으로 <strong>화면 2,610개를 165초</strong> 동안 점검하는 도구 제작 <a href="{{ '/cases/standards-checker/' | relative_url }}">사례 →</a></li>
         <li>새 화면 만드는 순서를 AI 스킬로 만들고, 규칙 검사를 <strong>명령 한 번, 8초</strong>로 줄임 <a href="{{ '/cases/standards-checker/' | relative_url }}">사례 →</a></li>
-        <li>남의 첨부파일이 받아지던 문제: <strong>첨부 기능 320개</strong>를 화면부터 쿼리까지 따라가 <strong>3일 안에</strong> 막음 <a href="{{ '/cases/attachment-download/' | relative_url }}">사례 →</a></li>
-        <li>보안점검에서 남의 지원서를 볼 수 있다는 지적을 받아 지원자 <strong>Controller 41개</strong>에 본인 확인 적용. AI로 비밀번호를 마구 넣어 보는 공격에 대비해 이메일 2차 인증도 구현(배포 전) <a href="{{ '/cases/recruit-auth/' | relative_url }}">사례 →</a></li>
+        <li>첨부번호를 바꾸면 남의 파일을 받을 수 있던 문제를 확인해, <strong>첨부 기능 320개</strong>를 화면부터 쿼리까지 따라가 3일 안에 수정 <a href="{{ '/cases/attachment-download/' | relative_url }}">사례 →</a></li>
+        <li>보안점검 지적에 따라 지원자 <strong>Controller 41개, 129곳</strong>에 본인 확인 적용. AI를 이용한 무차별 대입 공격에 대비해 이메일 2차 인증도 구현 (배포 전) <a href="{{ '/cases/recruit-auth/' | relative_url }}">사례 →</a></li>
         <li>직원채용 파트 설계 담당 (화면 약 50개). 교원채용을 바탕으로 지원자 사이트 주요 화면을 <strong>약 2주</strong> 만에 전환</li>
         <li>전환 중 학위 검색 쿼리의 괄호 누락을 찾아, <strong>8,442건</strong>이 섞여 나오던 검색 결과를 <strong>113건</strong>으로 바로잡음</li>
       </ul>
