@@ -98,7 +98,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 
 /* hero */
-.hero { padding: 72px 0 40px; }
+.hero { padding-top: 72px; padding-bottom: 40px; }
 .eyebrow { margin: 0 0 10px; color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: .01em; }
 .hero h1 { margin: 0; font-size: clamp(30px, 5vw, 42px); line-height: 1.3; letter-spacing: -.025em; font-weight: 750; }
 .hero-sub { margin: 18px 0 0; color: var(--muted); font-size: 17px; max-width: 640px; }
@@ -112,7 +112,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .links a:hover { border-color: var(--accent); text-decoration: none; }
 
 /* sections */
-.section { padding: 48px 0; border-top: 1px solid var(--line); }
+.section { padding-top: 48px; padding-bottom: 48px; border-top: 1px solid var(--line); }
 .section-head { margin-bottom: 26px; }
 .section-head h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
 .section-head p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
@@ -244,7 +244,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 720px) {
   .topnav { display: none; }
   .theme-toggle { margin-left: auto; }
-  .hero { padding: 48px 0 32px; }
+  .hero { padding-top: 48px; padding-bottom: 32px; }
+  .hero h1 br { display: none; }
   .strengths, .tldr, .metrics { grid-template-columns: 1fr; }
   .case-item a { grid-template-columns: 1fr; }
   .case-item .ci-hl { grid-row: auto; grid-column: 1; text-align: left; white-space: normal; }
