@@ -74,7 +74,7 @@ metrics_note: 맥북의 Docker에서 앱 컨테이너 1 vCPU / 1GB 하나로 잰
 
 ## 고민 4. 재 보니 DB 커넥션 앞에 2,000개가 줄을 서 있었다
 
-캐시 없이 350 TPS까지는 버텼고, 400 TPS에서 무너졌습니다. Grafana를 보니 CPU는 100%였고, **DB 커넥션 10개 앞에 요청 약 2,000개가 기다리고 있었습니다.**
+캐시 없이 Grafana를 켜 둔 채 400 TPS를 걸자 무너졌습니다(Grafana 없이 잰 첫 측정에서는 350 TPS까지 버텼지만, 조건이 달라 직접 비교하지 않습니다). Grafana를 보니 CPU는 100%였고, **DB 커넥션 10개 앞에 요청 약 2,000개가 기다리고 있었습니다.**
 
 ![캐시 없이 400 TPS: DB 커넥션 대기가 약 2,000까지 쌓임]({{ '/assets/cases/surge-alimi-db-wait.png' | relative_url }})
 
