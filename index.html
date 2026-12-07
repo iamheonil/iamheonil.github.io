@@ -16,133 +16,6 @@ layout: default
   </ul>
 </section>
 
-<section class="section wrap" id="strengths">
-  <div class="section-head">
-    <h2>일하는 방식</h2>
-    <p>어떤 문제가 있었고 무엇을 바꿨는지, 전후 숫자와 함께 적었습니다.</p>
-  </div>
-
-  <div class="strengths">
-    <article class="card card-wide">
-      <h3>PR 리뷰 에이전트가 지적한 줄을 다시 확인했습니다</h3>
-      <p>개인 저장소에서 PR 리뷰 에이전트를 쓰다 보니, 처음에는 관련 없는 줄을 지적하는 일이 있었습니다. 지적을 변경된 줄과 규칙에 대조해 다시 확인하도록 고쳤습니다.</p>
-      <div class="ba">
-        <div class="ba-row"><span class="ba-before">잘못된 지적 13건</span><span class="ba-arrow">→</span><span class="ba-after">4건</span></div>
-        <p class="ba-cap">같은 샘플 PR 10개를 보완 전·후에 측정 · 로컬 모델로 실행</p>
-      </div>
-      <a class="more" href="{{ '/cases/review-agent/' | relative_url }}">Spring PR 리뷰 에이전트 →</a>
-    </article>
-
-    <article class="card">
-      <h3>프로젝트 표준을 기존 화면에서도 확인할 수 있게 했습니다</h3>
-      <p>기존 점검 도구는 프로젝트에서 정한 표준을 확인하지 못했습니다. 문서에 흩어진 규칙을 정리해 검사 프로그램으로 만들고 팀에 배포했습니다. 문서를 뒤지지 않고도 위반한 프로그램을 빠르게 찾아 고칩니다.</p>
-      <div class="ba">
-        <div class="ba-row"><span class="ba-before">문서를 직접 확인</span><span class="ba-arrow">→</span><span class="ba-after">약 3분</span></div>
-        <p class="ba-cap">기계 판정 규칙으로 화면 2,610개 등을 165초 동안 점검</p>
-      </div>
-      <a class="more" href="{{ '/cases/standards-checker/' | relative_url }}">표준 점검 도구와 화면 생성 스킬 →</a>
-    </article>
-
-    <article class="card">
-      <h3>접수 중인 사이트의 결제를 우선 안정시켰습니다</h3>
-      <p>코드에 값이 묶여 있던 연수 사이트를 맡아 접수와 결제부터 정리했습니다. 이후 리뉴얼 때 토스페이먼츠 결제와 자격증별 응시 자격 확인을 적용했습니다.</p>
-      <div class="ba">
-        <div class="ba-row"><span class="ba-before">접수·결제 오류 문의</span><span class="ba-arrow">→</span><span class="ba-after">1/10 수준</span></div>
-        <p class="ba-cap">토스페이먼츠를 직접 연결하고, 자격증마다 다른 응시 자격 확인을 만듦</p>
-      </div>
-      <a class="more" href="{{ '/cases/toss-payments/' | relative_url }}">넘겨받은 사이트의 결제 살리기 →</a>
-    </article>
-
-    <article class="card">
-      <h3>꺼져 있던 지원서 본인 확인을 다시 켰습니다</h3>
-      <p>남의 지원서를 볼 수 있다는 보안점검 지적을 받고 보니, 본인 확인 코드가 메뉴 설정 때문에 사실상 꺼져 있었습니다. 설정과 상관없이 항상 확인하도록 바꾸고 지원자 화면 전체에 적용했습니다.</p>
-      <div class="ba">
-        <div class="ba-row"><span class="ba-before">남의 지원서 조회 가능</span><span class="ba-arrow">→</span><span class="ba-after">41개 적용</span></div>
-        <p class="ba-cap">지원자 Controller 41개, 129곳에 본인 확인 적용 후 실기 테스트</p>
-      </div>
-      <a class="more" href="{{ '/cases/recruit-auth/' | relative_url }}">지원서 본인 확인과 이메일 인증 →</a>
-    </article>
-
-    <article class="card">
-      <h3>배포할 때 빠뜨리는 파일을 줄였습니다</h3>
-      <p>컴파일부터 서버 재시작까지 사람이 순서대로 하던 배포를 팀장과 함께 Ant 스크립트로 묶었습니다. 명령 한 번으로 배포하게 바꿨습니다.</p>
-      <div class="ba">
-        <div class="ba-row"><span class="ba-before">배포 약 10분</span><span class="ba-arrow">→</span><span class="ba-after">1~2분</span></div>
-        <p class="ba-cap">명령 한 번으로 배포, 빠뜨리는 파일이 없어짐</p>
-      </div>
-      <a class="more" href="{{ '/cases/ant-deploy/' | relative_url }}">Ant 배포 자동화 →</a>
-    </article>
-  </div>
-</section>
-
-<section class="section wrap" id="next">
-  <div class="section-head">
-    <h2>다음에 하고 싶은 일</h2>
-    <p>왜 더 큰 서비스로 가려는지, 그 전에 무엇을 해 보고 있는지 적었습니다.</p>
-  </div>
-  <article class="card card-wide">
-    <h3>사용자가 늘어도 안정적으로 동작하는 서비스를 맡고 싶습니다</h3>
-    <p>지금까지는 공공기관과 대학에서 정해진 이용자가 쓰는 시스템을 개발했습니다. 다음에는 사용자가 늘 때 서비스가 어떻게 버티는지 직접 확인하고, 트래픽과 운영 문제를 해결하는 일을 맡고 싶습니다.</p>
-    <p>그 경험을 준비하며 혼자 쓰던 주식 알림 봇을 웹 서비스로 옮기고, 직접 부하를 걸어 봤습니다. 1 vCPU 컨테이너 하나 기준으로 DB 커넥션 앞에 줄이 서는 병목을 캐시로 풀어 400 TPS 응답 p95를 11.2초에서 36.7ms로 줄였고, 600 TPS에서 앱이 멈추던 가상 스레드 교착을 찾아 고쳤습니다. 넘치는 요청은 바로 돌려보내 받은 요청의 최대 응답을 52초에서 1.6초로 줄였습니다.</p>
-    <a class="more" href="{{ '/cases/surge-alimi/' | relative_url }}">급등주 알리미 →</a>
-  </article>
-</section>
-
-<section class="section wrap" id="cases">
-  <div class="section-head">
-    <h2>실무 사례</h2>
-    <p>업무 중 어떤 문제가 있었는지, 원인을 어떻게 찾았고 수정 후 무엇을 확인했는지 정리했습니다.</p>
-  </div>
-  <ul class="case-list">
-    {% assign cases = site.cases | sort: "order" %}
-    {% for c in cases %}
-    {% unless c.project == "개인 프로젝트" %}
-    <li class="case-item">
-      <a href="{{ c.url | relative_url }}">
-        <span class="ci-meta">{{ c.project }} · {{ c.period }}</span>
-        <span class="ci-title">{{ c.title }}</span>
-        <span class="ci-sum">{{ c.summary }}</span>
-        <span class="ci-hl">{{ c.highlight }}</span>
-      </a>
-    </li>
-    {% endunless %}
-    {% endfor %}
-  </ul>
-</section>
-
-<section class="section wrap" id="side-projects">
-  <div class="section-head">
-    <h2>개인 프로젝트</h2>
-    <p>업무에서 생긴 질문을 개인 프로젝트로 이어가거나, 직접 써보고 싶은 서비스를 만들고 있습니다.</p>
-  </div>
-  <ul class="case-list">
-    <li class="case-item">
-      <a href="{{ '/cases/review-agent/' | relative_url }}">
-        <span class="ci-meta">개인 프로젝트 · 개발 중</span>
-        <span class="ci-title">Spring PR 리뷰 에이전트</span>
-        <span class="ci-sum">인터넷이 제한된 환경에서도 쓸 수 있도록 로컬 모델을 지원합니다. AI의 지적을 변경된 코드와 규칙에 다시 대조해, 샘플 PR 10개에서 잘못된 지적을 13건에서 4건으로 줄였습니다.</span>
-        <span class="ci-hl">잘못된 지적 13건 → 4건</span>
-      </a>
-    </li>
-    <li class="case-item">
-      <a href="{{ '/cases/surge-alimi/' | relative_url }}">
-        <span class="ci-meta">개인 프로젝트 · 개발 중</span>
-        <span class="ci-title">급등주 알리미</span>
-        <span class="ci-sum">트래픽을 직접 다뤄 보려고 혼자 쓰던 급등주 알림 봇을 웹 서비스로 옮기고, 부하 테스트로 병목을 찾아 고친 기록입니다.</span>
-        <span class="ci-hl">400 TPS p95 11.2초 → 36.7ms</span>
-      </a>
-    </li>
-    <li class="case-item">
-      <a href="https://github.com/iamheonil/liar-game" target="_blank" rel="noopener">
-        <span class="ci-meta">개인 프로젝트</span>
-        <span class="ci-title">LIAR · 온라인 라이어 게임</span>
-        <span class="ci-sum">친구들이 링크로 모여 플레이하는 브라우저 게임입니다. 라이어의 정체와 제시어가 본인에게 미리 노출되지 않도록 서버가 게임 상태와 개인 메시지를 나눠 관리합니다.</span>
-        <span class="ci-hl">GitHub 저장소 ↗</span>
-      </a>
-    </li>
-  </ul>
-</section>
-
 <section class="section wrap" id="experience">
   <div class="section-head">
     <h2>경력</h2>
@@ -224,6 +97,39 @@ layout: default
   </div>
 </section>
 
+<section class="section wrap" id="side-projects">
+  <div class="section-head">
+    <h2>개인 프로젝트</h2>
+    <p>업무에서 생긴 질문을 개인 프로젝트로 이어가거나, 직접 써보고 싶은 서비스를 만들고 있습니다.</p>
+  </div>
+  <ul class="case-list">
+    <li class="case-item">
+      <a href="{{ '/cases/review-agent/' | relative_url }}">
+        <span class="ci-meta">개인 프로젝트 · 개발 중</span>
+        <span class="ci-title">Spring PR 리뷰 에이전트</span>
+        <span class="ci-sum">인터넷이 제한된 환경에서도 쓸 수 있도록 로컬 모델을 지원합니다. AI의 지적을 변경된 코드와 규칙에 다시 대조해, 샘플 PR 10개에서 잘못된 지적을 13건에서 4건으로 줄였습니다.</span>
+        <span class="ci-hl">잘못된 지적 13건 → 4건</span>
+      </a>
+    </li>
+    <li class="case-item">
+      <a href="{{ '/cases/surge-alimi/' | relative_url }}">
+        <span class="ci-meta">개인 프로젝트 · 개발 중</span>
+        <span class="ci-title">급등주 알리미</span>
+        <span class="ci-sum">트래픽을 직접 다뤄 보려고 혼자 쓰던 급등주 알림 봇을 웹 서비스로 옮기고, 부하 테스트로 병목을 찾아 고친 기록입니다.</span>
+        <span class="ci-hl">400 TPS p95 11.2초 → 36.7ms</span>
+      </a>
+    </li>
+    <li class="case-item">
+      <a href="https://github.com/iamheonil/liar-game" target="_blank" rel="noopener">
+        <span class="ci-meta">개인 프로젝트</span>
+        <span class="ci-title">LIAR · 온라인 라이어 게임</span>
+        <span class="ci-sum">친구들이 링크로 모여 플레이하는 브라우저 게임입니다. 라이어의 정체와 제시어가 본인에게 미리 노출되지 않도록 서버가 게임 상태와 개인 메시지를 나눠 관리합니다.</span>
+        <span class="ci-hl">GitHub 저장소 ↗</span>
+      </a>
+    </li>
+  </ul>
+</section>
+
 <section class="section wrap" id="skills">
   <div class="section-head">
     <h2>기술</h2>
@@ -246,16 +152,18 @@ layout: default
     <li><strong>서일대학교</strong> 소프트웨어공학과 전문학사<span class="period">2014.03 ~ 2020.02</span></li>
     <li><strong>KH정보교육원</strong> [NCS] UIUX엔지니어링 및 응용SW엔지니어링 양성과정<span class="period">2020.01 ~ 2020.09</span></li>
     <li>일본어 일상회화 (오사카 워킹홀리데이 약 6개월)<span class="period">2018.12 ~ 2019.05</span></li>
-    <li>해군 병장 만기전역<span class="period">2015.01 ~ 2016.12</span></li>
   </ul>
 </section>
 
-<section class="section wrap" id="github">
+<section class="section wrap" id="next">
   <div class="section-head">
-    <h2>GitHub 활동</h2>
-    <p>최근 1년 기여 기록</p>
+    <h2>다음에 하고 싶은 일</h2>
+    <p>왜 더 큰 서비스로 가려는지, 그 전에 무엇을 해 보고 있는지 적었습니다.</p>
   </div>
-  <a class="gh-chart" href="https://github.com/{{ site.author.github }}" aria-label="GitHub 프로필로 이동">
-    <img src="https://ghchart.rshah.org/1f6f5c/{{ site.author.github }}" alt="{{ site.author.github }}의 GitHub 기여 그래프" loading="lazy" width="828" height="128">
-  </a>
+  <article class="card card-wide">
+    <h3>사용자가 늘어도 안정적으로 동작하는 서비스를 맡고 싶습니다</h3>
+    <p>지금까지는 공공기관과 대학에서 정해진 이용자가 쓰는 시스템을 개발했습니다. 다음에는 사용자가 늘 때 서비스가 어떻게 버티는지 직접 확인하고, 트래픽과 운영 문제를 해결하는 일을 맡고 싶습니다.</p>
+    <p>그 경험을 준비하며 혼자 쓰던 주식 알림 봇을 웹 서비스로 옮기고, 직접 부하를 걸어 봤습니다. 1 vCPU 컨테이너 하나 기준으로 DB 커넥션 앞에 줄이 서는 병목을 캐시로 풀어 400 TPS 응답 p95를 11.2초에서 36.7ms로 줄였고, 600 TPS에서 앱이 멈추던 가상 스레드 교착을 찾아 고쳤습니다. 넘치는 요청은 바로 돌려보내 받은 요청의 최대 응답을 52초에서 1.6초로 줄였습니다.</p>
+    <a class="more" href="{{ '/cases/surge-alimi/' | relative_url }}">급등주 알리미 →</a>
+  </article>
 </section>
