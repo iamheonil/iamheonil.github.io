@@ -27,15 +27,15 @@ layout: default
       <a href="{{ '/cases/review-agent/' | relative_url }}">
         <span class="ci-meta">개인 프로젝트 · 개발 중</span>
         <span class="ci-title">Spring PR 리뷰 에이전트</span>
-        <span class="ci-sum">PR이 올라오면 바뀐 코드에 맞는 표준 규칙을 찾아 AI가 위반을 짚고, 그 지적을 코드로 다시 확인해 PR 코멘트로 남깁니다. 고칠 때 안 본 케이스로 다시 재서 숫자가 부풀지 않았는지 확인했습니다.</span>
-        <span class="ci-hl">별도 PR 20건 Gemini 평가 · 재현율 88.2% · 정밀도 93.8%</span>
+        <span class="ci-sum">PR이 올라오면 바뀐 코드에 맞는 표준 규칙을 찾아 AI가 위반을 짚고, 그 지적을 코드로 다시 확인해 PR 코멘트로 남깁니다. 고칠 때 안 본 PR 20건으로 다시 재서 숫자가 부풀지 않았는지 확인했습니다.</span>
+        <span class="ci-hl">재현율 88.2% · 정밀도 93.8%</span>
       </a>
     </li>
     <li class="case-item">
       <a href="{{ '/cases/surge-alimi/' | relative_url }}">
-        <span class="ci-meta">개인 프로젝트 · 개발 중</span>
+        <span class="ci-meta">개인 프로젝트 · 운영 중</span>
         <span class="ci-title">급등주 알리미</span>
-        <span class="ci-sum">트래픽을 직접 다뤄 보려고 혼자 쓰던 급등주 알림 봇을 웹 서비스로 옮기고, 부하 테스트로 병목을 찾아 고친 기록입니다.</span>
+        <span class="ci-sum">트래픽을 직접 다뤄 보려고 혼자 쓰던 급등주 알림 봇을 웹 서비스로 옮겼습니다. 부하 테스트로 병목을 찾아 고친 뒤, 봇과 같은 서버에 올려 공개했습니다.</span>
         <span class="ci-hl">400 TPS p95 11.2초 → 36.7ms</span>
       </a>
     </li>
@@ -155,7 +155,7 @@ layout: default
   <article class="card card-wide">
     <h3>사용자가 늘어도 안정적으로 동작하는 서비스를 맡고 싶습니다</h3>
     <p>지금까지는 공공기관과 대학에서 정해진 이용자가 쓰는 시스템을 개발했습니다. 다음에는 사용자가 늘 때 서비스가 어떻게 버티는지 직접 확인하고, 트래픽과 운영 문제를 해결하는 일을 맡고 싶습니다.</p>
-    <p>그 경험을 준비하며 혼자 쓰던 주식 알림 봇을 웹 서비스로 옮기고, 직접 부하를 걸어 봤습니다. 1 vCPU 컨테이너 하나 기준으로 DB 커넥션 앞에 줄이 서는 병목을 캐시로 풀어 400 TPS 응답 p95를 11.2초에서 36.7ms로 줄였고, 600 TPS에서 앱이 멈추던 가상 스레드 교착을 찾아 고쳤습니다. 넘치는 요청은 바로 돌려보내 받은 요청의 최대 응답을 52초에서 1.6초로 줄였습니다.</p>
+    <p>그 준비로 혼자 쓰던 주식 알림 봇을 웹 서비스로 옮기고, 직접 부하를 걸어 봤습니다. 재 보기 전에는 몰랐던 DB 커넥션 대기 줄과 가상 스레드 교착을 겪고 고친 뒤, 지금은 실제 서버에 올려 운영하고 있습니다. 큰 서비스에서도 "넘치면 어디서 무너지나"를 먼저 재 보고 고치는 습관을 가져가고 싶습니다.</p>
     <a class="more" href="{{ '/cases/surge-alimi/' | relative_url }}">급등주 알리미 →</a>
   </article>
 </section>

@@ -7,7 +7,11 @@ layout: default
 {% assign next_i = idx | plus: 1 %}
 
 <article class="case wrap">
+  {% if page.project == "개인 프로젝트" %}
+  <a class="back" href="{{ '/#side-projects' | relative_url }}">← 개인 프로젝트로</a>
+  {% else %}
   <a class="back" href="{{ '/#experience' | relative_url }}">← 경력으로</a>
+  {% endif %}
 
   <header class="case-head">
     <p class="eyebrow">{{ page.project }} · {{ page.period }}</p>
