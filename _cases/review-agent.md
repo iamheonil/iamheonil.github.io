@@ -39,7 +39,7 @@ metrics:
 
 ## 처리 흐름
 
-![spring-review-agent 흐름도]({{ '/assets/cases/review-agent-flow.png' | relative_url }})
+![spring-review-agent 흐름도]({{ '/assets/cases/review-agent-flow.webp' | relative_url }}){: loading="lazy" decoding="async" width="1760" height="1144"}
 
 <ul class="flow"><li>PR 웹훅</li><li>작업 큐</li><li>Diff 분석</li><li>표준 규칙 검색(RAG)</li><li>AI 판정</li><li>근거 재확인</li><li>영향도·관련 테스트</li><li>PR 코멘트</li></ul>
 

@@ -78,7 +78,7 @@ metrics_note: 맥북의 Docker에서 앱 컨테이너 1 vCPU / 1GB 하나로 잰
 
 캐시 없이 Grafana를 켜 둔 채 400 TPS를 걸자 무너졌습니다(Grafana 없이 잰 첫 측정에서는 350 TPS까지 버텼지만, 조건이 달라 직접 비교하지 않습니다). Grafana를 보니 CPU는 100%였고, **DB 커넥션 10개 앞에 요청 약 2,000개가 기다리고 있었습니다.**
 
-![캐시 없이 400 TPS: DB 커넥션 대기가 약 2,000까지 쌓임]({{ '/assets/cases/surge-alimi-db-wait.png' | relative_url }})
+![캐시 없이 400 TPS: DB 커넥션 대기가 약 2,000까지 쌓임]({{ '/assets/cases/surge-alimi-db-wait.webp' | relative_url }}){: loading="lazy" decoding="async" width="1400" height="710"}
 
 원인은 두 가지였습니다.
 
@@ -110,7 +110,7 @@ DB 커넥션 10개를 30초 넘게 **아무도 돌려주지 않았는데, 기다
 - 화면 요청은 동시에 정해진 수까지만 처리하고, 0.2초 안에 자리가 안 나면 바로 503("지금 보는 사람이 많아요")을 돌려줍니다. 봇 알림 수신과 상태 확인은 막지 않습니다.
 - DB 커넥션 대기는 기본 30초에서 3초로 줄였습니다.
 
-![한도 50과 20으로 600 TPS를 건 결과]({{ '/assets/cases/surge-alimi-shed20.png' | relative_url }})
+![한도 50과 20으로 600 TPS를 건 결과]({{ '/assets/cases/surge-alimi-shed20.webp' | relative_url }}){: loading="lazy" decoding="async" width="1400" height="710"}
 
 | 600 TPS | 성공 TPS | 받은 요청 p95 | 최대 응답 | 바로 거절 |
 |---|---|---|---|---|
