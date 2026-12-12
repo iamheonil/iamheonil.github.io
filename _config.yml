@@ -10,6 +10,9 @@ author:
   github: iamheonil
   blog: https://heonil.tistory.com
 
+plugins:
+  - jekyll-sitemap
+
 markdown: kramdown
 kramdown:
   input: GFM
@@ -26,6 +29,10 @@ defaults:
       type: cases
     values:
       layout: case
+  - scope:
+      path: "naver*.html"
+    values:
+      sitemap: false
 
 exclude:
   - README.md
