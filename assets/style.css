@@ -249,6 +249,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .hero { padding-top: 48px; padding-bottom: 32px; }
   .hero h1 br { display: none; }
   .tldr, .metrics { grid-template-columns: 1fr; }
+  .metric-big { font-size: 21px; }
+  .prose { font-size: 16px; }
   .case-item a { grid-template-columns: 1fr; }
   .case-item .ci-hl { grid-row: auto; grid-column: 1; text-align: left; white-space: normal; }
   .skills { grid-template-columns: 1fr; gap: 2px; }
@@ -261,7 +263,13 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* wide card, case images */
 .card.card-wide { grid-column: 1 / -1; }
-.prose img { display: block; max-width: 100%; height: auto; margin: 0 0 18px; border-radius: 8px; }
+.prose img { display: block; max-width: 100%; height: auto; margin: 0 0 18px; border-radius: 8px; border: 1px solid var(--line); }
+.prose a.figure { display: block; }
+.prose a.figure img { margin-bottom: 6px; }
+.prose a.figure:hover img { border-color: var(--accent); }
+.prose .caption { margin: 0 0 18px; font-size: 13px; color: var(--faint); }
+:root[data-theme="dark"] .prose img { filter: brightness(.9); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .prose img { filter: brightness(.9); } }
 
 /* 키보드 사용자: 본문 바로가기, 포커스 표시 */
 .skip { position: absolute; left: 12px; top: -48px; z-index: 20; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 14px; }

@@ -12,7 +12,7 @@ tldr:
   - label: 접근
     text: AI에게는 "규칙을 어겼나" 판단만 맡기고, 규칙 찾기, 답 확인, 영향 범위, 테스트 실행은 코드가 하게 나눴습니다. 머지는 사람이 정합니다.
   - label: 결과
-    text: 잘못된 지적을 줄인 뒤, 고칠 때 안 본 케이스로 다시 재서 과적합을 확인했습니다. 처음 보는 샘플 PR 20개에서 재현율 88.2%, 정밀도 93.8%였습니다.
+    text: 잘못된 지적을 줄인 뒤, 고칠 때 안 본 케이스로 다시 재서 처음 숫자가 부풀어 있었다는 걸 확인하고 그대로 기록했습니다.
 metrics:
   - label: 처음 보는 샘플 PR 20개 (정답 17)
     value: 재현율 88.2% · 정밀도 93.8%
@@ -47,7 +47,8 @@ metrics:
 
 ## 처리 흐름
 
-![spring-review-agent 흐름도]({{ '/assets/cases/review-agent-flow.webp' | relative_url }}){: loading="lazy" decoding="async" width="1760" height="1144"}
+<a class="figure" href="{{ '/assets/cases/review-agent-flow.webp' | relative_url }}"><img src="{{ '/assets/cases/review-agent-flow.webp' | relative_url }}" alt="spring-review-agent 전체 흐름도: PR 생성부터 사람의 승인까지 10단계" loading="lazy" decoding="async" width="1760" height="1144"></a>
+<p class="caption">그림을 누르면 크게 볼 수 있습니다.</p>
 
 <ul class="flow"><li>PR 웹훅</li><li>작업 큐</li><li>Diff 분석</li><li>표준 규칙 검색(RAG)</li><li>AI 판정</li><li>근거 재확인</li><li>영향도·관련 테스트</li><li>PR 코멘트</li></ul>
 
