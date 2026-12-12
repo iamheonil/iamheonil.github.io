@@ -31,6 +31,14 @@ metrics:
     note: 단위 + Testcontainers 통합 테스트
 ---
 
+<details class="toc" markdown="1">
+<summary>목차</summary>
+
+* 목차
+{:toc}
+
+</details>
+
 ## 만든 이유
 
 회사에서는 팀 규칙 문서를 정리해서, 기계로 가릴 수 있는 규칙은 검사 프로그램으로 만들었습니다([표준 점검 도구 사례]({{ '/cases/standards-checker/' | relative_url }})). 그런데 "이 코드가 Controller에서 할 일을 넘었나" 같은 규칙은 단순한 문자열 검사로는 가릴 수 없습니다. 여기엔 AI 판단이 필요했지만, 회사는 인터넷이 막혀 있어 AI를 시스템에 붙일 수 없었습니다.

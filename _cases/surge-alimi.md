@@ -28,6 +28,14 @@ metrics_note: 맥북의 Docker에서 앱 컨테이너 1 vCPU / 1GB 하나로 잰
 
 > 지금 돌아가는 서비스: [surge-alimi.live](https://surge-alimi.live) (투자 권유가 아닌 정보 서비스입니다)
 
+<details class="toc" markdown="1">
+<summary>목차</summary>
+
+* 목차
+{:toc}
+
+</details>
+
 ## 배경
 
 지금까지 만든 시스템은 모두 폐쇄망 안에서 정해진 사람만 쓰는 행정 시스템이었습니다. 동시에 몰리는 사람 수가 많지 않으니, 트래픽 때문에 고민해 본 적이 거의 없었습니다. 많은 사람이 쓰는 서비스에서 이 부분을 실제로 다뤄 보고 싶었고, 그 전에 내 서비스로 먼저 부딪혀 보기로 했습니다.

@@ -228,6 +228,13 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .case-nav a span { display: block; color: var(--faint); font-size: 12.5px; font-weight: 500; margin-bottom: 2px; }
 .case-nav-next { text-align: right; grid-column: 2; }
 
+/* 긴 사례의 목차 */
+.toc { margin: 0 0 8px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 15px; }
+.toc summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+.toc ul { margin: 10px 0 2px; padding-left: 18px; }
+.toc li { margin: 3px 0; }
+.toc a { color: var(--text); }
+
 /* footer */
 .footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--faint); font-size: 14px; }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
