@@ -102,6 +102,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .eyebrow { margin: 0 0 10px; color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: .01em; }
 .hero h1 { margin: 0; font-size: clamp(30px, 5vw, 42px); line-height: 1.3; letter-spacing: -.025em; font-weight: 750; }
 .hero-sub { margin: 18px 0 0; color: var(--muted); font-size: 17px; max-width: 640px; }
+.hero-sub p { margin: 0; }
+.hero-sub p + p { margin-top: 10px; }
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
 .links a {
   display: inline-flex; align-items: center; gap: 6px;
