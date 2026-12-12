@@ -7,25 +7,37 @@
   {% assign desc = page.summary | default: page.description | default: site.description | strip_html | strip_newlines %}
   <title>{{ full_title }}</title>
   <meta name="description" content="{{ desc }}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{% if page.collection == "cases" %}article{% else %}website{% endif %}">
   <meta property="og:title" content="{{ full_title }}">
   <meta property="og:description" content="{{ desc }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="{{ '/assets/og.png' | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="{{ site.author.name }}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wBdtWdXsHnAU2DdByySW4LlXFAScrBvmBgkXtydwJdg='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('theme');
-        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {}
-    })();
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+  {% if page.url == "/" %}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"{{ site.author.name }}","jobTitle":"Java 백엔드 개발자","url":"{{ site.url }}","email":"mailto:{{ site.author.email }}","sameAs":["https://github.com/{{ site.author.github }}","{{ site.author.blog }}"],"knowsAbout":["Java","Spring Boot","PostgreSQL","Oracle","부하 테스트","웹 보안"]}
   </script>
+  {% endif %}
 </head>
 <body>
-  <header class="topbar">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="topbar" id="page-top">
     <div class="wrap topbar-inner">
       <a class="brand" href="{{ '/' | relative_url }}">김헌일</a>
       <nav class="topnav" aria-label="주요 메뉴">
@@ -33,14 +45,14 @@
         <a href="{{ '/#experience' | relative_url }}">경력</a>
         <a href="{{ '/#skills' | relative_url }}">기술</a>
       </nav>
-      <button class="theme-toggle" type="button" aria-label="라이트/다크 전환" onclick="toggleTheme()">
+      <button class="theme-toggle" type="button" aria-label="다크 모드로 보기" id="theme-toggle">
         <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
         <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
       </button>
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     {{ content }}
   </main>
 
@@ -51,20 +63,10 @@
         <a href="mailto:{{ site.author.email }}">Email</a>
         <a href="https://github.com/{{ site.author.github }}">GitHub</a>
         <a href="{{ site.author.blog }}">Blog</a>
-        <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">맨 위로 ↑</a>
+        <a href="#page-top">맨 위로 ↑</a>
       </span>
     </div>
   </footer>
 
-  <script>
-    function toggleTheme() {
-      var root = document.documentElement;
-      var cur = root.getAttribute('data-theme');
-      if (!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      var next = cur === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-    }
-  </script>
 </body>
 </html>
