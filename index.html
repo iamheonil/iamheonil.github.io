@@ -126,10 +126,10 @@ layout: default
     <h2>기술</h2>
   </div>
   <dl class="skills">
-    <dt>Backend</dt><dd><ul class="chips"><li>Java</li><li>Spring Framework</li><li>Spring Boot</li><li>JPA</li></ul></dd>
-    <dt>Database</dt><dd><ul class="chips"><li>Oracle</li><li>Tibero</li><li>PostgreSQL</li></ul></dd>
+    <dt>Backend</dt><dd><ul class="chips"><li>Java</li><li>Spring Framework</li><li>Spring Boot</li><li>JPA</li><li>Kafka</li></ul></dd>
+    <dt>Database</dt><dd><ul class="chips"><li>Oracle</li><li>Tibero</li><li>PostgreSQL</li><li>Redis</li></ul></dd>
     <dt>Frontend</dt><dd><ul class="chips"><li>JSP</li><li>Thymeleaf</li><li>eXBuilder6</li><li>React</li></ul></dd>
-    <dt>DevOps</dt><dd><ul class="chips"><li>Jenkins</li><li>Kubernetes(PaaS 배포)</li><li>Docker</li><li>Git</li><li>SVN</li></ul></dd>
+    <dt>DevOps</dt><dd><ul class="chips"><li>Jenkins</li><li>Kubernetes(PaaS 배포)</li><li>Docker</li><li>k3d</li><li>Git</li><li>SVN</li></ul></dd>
     <dt>관측</dt><dd><ul class="chips"><li>Prometheus</li><li>Grafana</li><li>k6</li></ul></dd>
     <dt>AI</dt><dd><ul class="chips"><li>Claude Code</li><li>Spring AI(RAG)</li><li>Ollama</li></ul></dd>
   </dl>
@@ -154,7 +154,7 @@ layout: default
   <article class="card card-wide">
     <h3>사용자가 늘어도 안정적으로 동작하는 서비스를 맡고 싶습니다</h3>
     <p>지금까지는 공공기관과 대학에서 정해진 이용자가 쓰는 시스템을 개발했습니다. 다음에는 사용자가 늘 때 서비스가 어떻게 버티는지 직접 확인하고, 트래픽과 운영 문제를 해결하는 일을 맡고 싶습니다.</p>
-    <p>그 준비로 혼자 쓰던 주식 알림 봇을 웹 서비스로 옮기고, 직접 부하를 걸어 봤습니다. 재 보기 전에는 몰랐던 DB 커넥션 대기 줄과 가상 스레드 교착을 겪고 고친 뒤, 지금은 실제 서버에 올려 운영하고 있습니다. 큰 서비스에서도 "넘치면 어디서 무너지나"를 먼저 재 보고 고치는 습관을 가져가고 싶습니다.</p>
+    <p>그 준비로 혼자 쓰던 주식 알림 봇을 웹 서비스로 옮기고, 직접 부하를 걸어 봤습니다. 재 보기 전에는 몰랐던 DB 커넥션 대기 줄과 가상 스레드 교착을 겪고 고쳤고, 지금은 하루 수백 명이 들어오는 사이트로 운영하고 있습니다. 배포 중에 알림이 사라지는 걸 재서 Kafka로 없앴고, 앱을 두 대로 늘리면 무엇이 깨지는지 직접 띄워 보고 Redis로 고쳤습니다. 큰 서비스에서도 "넘치면 어디서 무너지나"를 먼저 재 보고 고치는 습관을 가져가고 싶습니다.</p>
     <a class="more" href="{{ '/cases/surge-alimi/' | relative_url }}">급등주 알리미 →</a>
   </article>
 </section>
