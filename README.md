@@ -25,12 +25,3 @@ Jekyll(GitHub Pages 기본 빌드)만 쓰고, 별도 빌드 도구나 프레임�
 gem install jekyll kramdown-parser-gfm jekyll-sitemap
 jekyll serve      # http://localhost:4000
 ```
-
-## 고칠 때 지키는 것
-
-- 숫자와 사실은 이력서 저장소의 경험 뱅크(`docs/experience-bank.md`)에 근거가 있는 것만 씁니다. 추정은 "약", 직접 잰 값은 "실측"으로 구분합니다.
-- 공개 사이트라 아직 고치지 않은 보안 약점은 쓰지 않습니다. 고친 것만 씁니다.
-- 같은 내용을 한 페이지에 두 번 쓰지 않습니다. 자세한 한계와 단서는 사례 페이지에 둡니다.
-- 문장은 사람이 말하듯 쉽게 씁니다.
-- 인라인 `<script>`를 새로 넣으면 `default.html`의 CSP 해시도 바꿔야 합니다. 스크립트는 되도록 `assets/site.js`에 넣습니다.
-- 이미지는 WebP로 넣고 `{: loading="lazy" width="" height=""}`로 크기를 적습니다.
