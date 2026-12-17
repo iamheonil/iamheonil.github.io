@@ -48,7 +48,7 @@ metrics:
 ## 처리 흐름
 
 <a class="figure" href="{{ '/assets/cases/review-agent-flow.webp' | relative_url }}"><img src="{{ '/assets/cases/review-agent-flow.webp' | relative_url }}" alt="spring-review-agent 전체 흐름도: PR 생성부터 사람의 승인까지 10단계" loading="lazy" decoding="async" width="1760" height="1144"></a>
-<p class="caption">그림을 누르면 크게 볼 수 있습니다.</p>
+<p class="caption">그림을 누르면 크게 볼 수 있습니다 (휴대폰에서는 옆으로 밀어서 보기). 닫기(✕)나 ESC, 바깥을 누르면 돌아옵니다.</p>
 
 <ul class="flow"><li>PR 웹훅</li><li>작업 큐</li><li>Diff 분석</li><li>표준 규칙 검색(RAG)</li><li>AI 판정</li><li>근거 재확인</li><li>영향도·관련 테스트</li><li>PR 코멘트</li></ul>
 

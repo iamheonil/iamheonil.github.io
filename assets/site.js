@@ -21,3 +21,50 @@
   });
   label();
 })();
+
+// 사례 본문 그림을 누르면 화면 위에 크게 띄운다. 닫기 버튼, ESC, 바깥 누르기, 뒤로 가기로 닫힌다.
+(function () {
+  var imgs = document.querySelectorAll('.prose img');
+  if (!imgs.length || typeof HTMLDialogElement !== 'function') return;
+
+  var dlg = document.createElement('dialog');
+  dlg.className = 'lightbox';
+  dlg.setAttribute('aria-label', '그림 크게 보기');
+  dlg.innerHTML = '<button type="button" class="lightbox-close" aria-label="닫기">✕</button><img alt="">';
+  document.body.appendChild(dlg);
+  var big = dlg.querySelector('img');
+  var pushed = false;
+
+  function open(src, alt) {
+    big.src = src;
+    big.alt = alt || '';
+    dlg.showModal();
+    document.documentElement.classList.add('lightbox-open');
+    history.pushState({ lightbox: true }, '');
+    pushed = true;
+  }
+  function close() {
+    if (dlg.open) dlg.close();
+  }
+
+  dlg.addEventListener('close', function () {
+    document.documentElement.classList.remove('lightbox-open');
+    if (pushed) { pushed = false; history.back(); }
+  });
+  window.addEventListener('popstate', function () {
+    if (dlg.open) { pushed = false; dlg.close(); }
+  });
+  dlg.querySelector('.lightbox-close').addEventListener('click', close);
+  // 그림 바깥(어두운 바탕)을 누르면 닫기
+  dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target === big) close(); });
+
+  imgs.forEach(function (img) {
+    var link = img.closest('a');
+    var target = link || img;
+    target.classList.add('zoomable');
+    target.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(link ? link.href : (img.currentSrc || img.src), img.alt);
+    });
+  });
+})();
