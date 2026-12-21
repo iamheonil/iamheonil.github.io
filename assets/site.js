@@ -68,3 +68,14 @@
     });
   });
 })();
+
+// 맨 위로: 위쪽 메뉴는 화면에 붙어 있어서 그쪽 앵커로는 안 움직인다. 페이지 맨 위로 직접 올린다.
+(function () {
+  var link = document.getElementById('to-top');
+  if (!link) return;
+  link.addEventListener('click', function (e) {
+    e.preventDefault();
+    var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+  });
+})();
