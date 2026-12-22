@@ -60,6 +60,7 @@ body {
   line-height: 1.7;
   word-break: keep-all;
   overflow-wrap: break-word;
+  text-wrap: pretty;
   -webkit-font-smoothing: antialiased;
 }
 
