@@ -53,8 +53,8 @@
   </header>
 
   <main id="main" tabindex="-1">
-    {%- comment -%} 보조 용언("운영하고 있습니다")이 줄 끝에서 갈라지지 않게 붙임 {%- endcomment -%}
-    {{ content | replace: " 있습니다", "&nbsp;있습니다" | replace: " 있었습니다", "&nbsp;있었습니다" | replace: " 합니다", "&nbsp;합니다" | replace: " 했습니다", "&nbsp;했습니다" | replace: " 싶습니다", "&nbsp;싶습니다" | replace: " 왔습니다", "&nbsp;왔습니다" | replace: " 줍니다", "&nbsp;줍니다" | replace: " 봤습니다", "&nbsp;봤습니다" | replace: " 됩니다", "&nbsp;됩니다" }}
+    {%- comment -%} "운영하고 있습니다", "볼 수 있는" 같은 말이 줄 끝에서 갈라지지 않게 붙임 {%- endcomment -%}
+    {{ content | replace: " 있", "&nbsp;있" | replace: " 수 ", "&nbsp;수&nbsp;" | replace: " 것", "&nbsp;것" | replace: " 수준", "&nbsp;수준" | replace: " 합니다", "&nbsp;합니다" | replace: " 했습니다", "&nbsp;했습니다" | replace: " 싶습니다", "&nbsp;싶습니다" | replace: " 왔습니다", "&nbsp;왔습니다" | replace: " 줍니다", "&nbsp;줍니다" | replace: " 봤습니다", "&nbsp;봤습니다" | replace: " 됩니다", "&nbsp;됩니다" }}
   </main>
 
   <footer class="footer">

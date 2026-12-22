@@ -219,6 +219,11 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .prose blockquote p:last-child { margin-bottom: 0; }
 .prose table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 14.5px; display: block; overflow-x: auto; }
 .prose th, .prose td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+@media (max-width: 640px) {
+  .prose th, .prose td { padding: 8px 9px; }
+  .prose th:first-child, .prose td:first-child { min-width: 6.5em; }
+  .prose table.table-wide th, .prose table.table-wide td { min-width: 8.5em; }
+}
 .prose th { color: var(--muted); font-weight: 600; background: var(--surface-2); white-space: nowrap; }
 
 .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; font-size: 14px; }
