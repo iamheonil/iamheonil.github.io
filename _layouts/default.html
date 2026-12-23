@@ -35,7 +35,7 @@
   </script>
   {% endif %}
 </head>
-<body>
+<body{% if page.collection == "cases" %} class="is-case"{% endif %}>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
   <header class="topbar">
     <div class="wrap topbar-inner">

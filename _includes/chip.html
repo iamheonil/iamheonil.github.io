@@ -1,0 +1,14 @@
+{%- comment -%} 기술 칩. 사례 front matter의 stack에 같은 기술이 있으면 그 사례 이름을 data-cases에 적어 둠. also: 같은 기술로 볼 다른 표기(쉼표로 구분) {%- endcomment -%}
+{%- assign keys = include.name | append: "," | append: include.also | split: "," -%}
+{%- assign cases = site.cases | sort: "order" -%}
+{%- capture hit -%}
+{%- for c in cases -%}{%- assign found = false -%}
+{%- for s in c.stack -%}{%- assign padded = s | append: " " -%}
+{%- for k in keys -%}{%- assign key = k | append: " " -%}{%- assign klen = key | size -%}{%- assign head = padded | slice: 0, klen -%}
+{%- if head == key -%}{%- assign found = true -%}{%- endif -%}
+{%- endfor -%}{%- endfor -%}
+{%- if found %} {{ c.slug }}{% endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- assign hit = hit | strip -%}
+<li{% if hit != "" %} data-cases="{{ hit }}"{% endif %}>{{ include.name }}</li>

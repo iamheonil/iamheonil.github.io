@@ -15,9 +15,17 @@
 
   btn.addEventListener('click', function () {
     var next = current() === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
+    function apply() {
+      root.setAttribute('data-theme', next);
+      label();
+    }
     try { localStorage.setItem('theme', next); } catch (e) {}
-    label();
+    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // 빠르게 두 번 누르면 앞 전환이 취소되는데, 색은 이미 바뀌었으므로 취소 알림은 무시한다
+      document.startViewTransition(apply).ready.catch(function () {});
+    } else {
+      apply();
+    }
   });
   label();
 })();
@@ -77,5 +85,100 @@
     e.preventDefault();
     var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+  });
+})();
+
+// 기술 칩을 누르면 그 기술을 쓴 사례 링크를 같은 줄 아래에 보여 준다. 자바스크립트가 꺼져 있으면 보통 칩으로 남는다.
+(function () {
+  var links = document.getElementById('case-links');
+  if (!links) return;
+
+  document.querySelectorAll('.skills dd').forEach(function (dd, i) {
+    var list = document.createElement('ul');
+    list.className = 'chip-cases';
+    list.id = 'chip-cases-' + i;
+    var opened = null;
+
+    dd.querySelectorAll('li[data-cases]').forEach(function (li) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip-btn';
+      btn.textContent = li.textContent;
+      btn.setAttribute('aria-expanded', 'false');
+      li.textContent = '';
+      li.className = 'chip-on';
+      li.appendChild(btn);
+
+      btn.addEventListener('click', function () {
+        if (opened) {
+          opened.setAttribute('aria-expanded', 'false');
+          opened.removeAttribute('aria-controls');
+        }
+        list.remove();
+        if (opened === btn) { opened = null; return; }
+        opened = btn;
+        list.textContent = '';
+        li.getAttribute('data-cases').split(' ').forEach(function (slug) {
+          list.appendChild(links.querySelector('[data-slug="' + slug + '"]').cloneNode(true));
+        });
+        dd.appendChild(list);
+        btn.setAttribute('aria-expanded', 'true');
+        btn.setAttribute('aria-controls', list.id);
+      });
+    });
+  });
+  document.querySelector('.skills-hint').hidden = false;
+})();
+
+// 위쪽 메뉴에 지금 보고 있는 구역을 표시한다.
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var byId = {};
+  document.querySelectorAll('.topnav a').forEach(function (a) { byId[a.hash.slice(1)] = a; });
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var a = byId[e.target.id];
+      if (e.isIntersecting) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '-40% 0px -60% 0px' });
+  Object.keys(byId).forEach(function (id) {
+    var section = document.getElementById(id);
+    if (section) seen.observe(section);
+  });
+})();
+
+// 전/후 막대는 화면에 들어올 때 한 번만 움직인다.
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.remove('wait');
+        e.target.classList.add('play');
+        seen.unobserve(e.target);
+      } else {
+        e.target.classList.add('wait');
+      }
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('.metric').forEach(function (m) {
+    if (m.querySelector('.bar')) seen.observe(m);
+  });
+})();
+
+// 첫 화면 서버 랙 그림. 폰·태블릿·좁은 창에서는 파일을 아예 받지 않고, 못 받으면 빈자리로 둔다.
+(function () {
+  var box = document.getElementById('hero-rack');
+  if (!box) return;
+  var wide = window.matchMedia('(min-width: 1100px) and (hover: hover) and (pointer: fine)');
+  // 코어 4개 이하인 저사양 PC에서도 받지 않는다
+  if (!wide.matches || navigator.hardwareConcurrency <= 4) return;
+  // 본문이 다 뜬 뒤에 받아서 첫 화면 표시를 늦추지 않는다
+  window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.src = '/assets/hairline-cabinet.js';
+    s.onload = function () { window.Hairline.cabinet(box); };
+    document.head.appendChild(s);
   });
 })();

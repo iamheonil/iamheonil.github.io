@@ -12,6 +12,7 @@
   --shadow: 0 1px 2px rgba(20, 20, 20, .04), 0 6px 20px rgba(20, 20, 20, .04);
   --radius: 14px;
   --maxw: 880px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
   color-scheme: light;
 }
 
@@ -202,9 +203,11 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .metrics-note { grid-column: 1 / -1; margin: 0; font-size: 12.5px; color: var(--faint); }
 .bar-row { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 8px; margin: 5px 0; }
 .bar-tag { font-size: 12px; color: var(--faint); }
-.bar { display: block; height: 12px; border-radius: 4px; width: var(--w); min-width: 4px; }
-.bar-before { background: var(--before); }
-.bar-after { background: var(--accent); }
+/* 막대는 안쪽을 옆으로 밀어서 길이를 만듦. 움직일 때 너비를 바꾸지 않아 화면을 다시 배치하지 않음 */
+.bar { display: block; height: 12px; border-radius: 4px; overflow: hidden; }
+.bar::before { content: ""; display: block; height: 100%; border-radius: 4px; transform: translateX(calc(var(--w) - 100%)); }
+.bar-before::before { background: var(--before); }
+.bar-after::before { background: var(--accent); }
 .bar-val { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bar-val.strong { color: var(--text); font-weight: 700; }
 
@@ -288,11 +291,88 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   html { scroll-behavior: auto; }
 }
 
+/* 움직임: transform과 opacity만 움직임. '동작 줄이기'를 켠 기기나 지원하지 않는 브라우저에서는 완성된 화면이 그대로 보임 */
+.links a, .case-item a, .case-nav a, .theme-toggle, .topnav a, .chip-btn { transition: color .15s var(--ease), border-color .15s var(--ease), background-color .15s var(--ease), transform .15s var(--ease); }
+
+.topnav a { position: relative; }
+.topnav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; border-radius: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+.topnav a[aria-current] { color: var(--text); }
+.topnav a[aria-current]::after { transform: none; }
+
+.case-item .ci-title::after { content: "→"; display: inline-block; margin-left: 6px; color: var(--accent); }
+
+.chips .chip-on { padding: 0; border: 0; background: none; }
+.chip-btn { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+.chip-btn[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.chip-cases { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 6px; padding: 0 0 0 2px; list-style: none; font-size: 14.5px; }
+
+/* 첫 화면 서버 랙 그림: 넓은 화면에서 마우스를 쓸 때만 불러옴 (assets/site.js) */
+.hero { position: relative; }
+.hero-rack { display: none; }
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
+  .hero-rack {
+    display: block; position: absolute; left: 607px; top: 96px; width: 350px; height: 280px;
+    clip-path: inset(0 95px 0 75px); /* 그림 양옆 빈 자리가 글자 선택과 클릭을 막지 않게 */
+    --hairline-plate: var(--bg); --hairline-hi: var(--accent); --hairline-edge: var(--faint); --hairline-mid: var(--before); --hairline-lo: var(--line);
+  }
+}
+
+@media (hover: hover) {
+  .links a:hover, .chip-btn:hover { border-color: var(--accent); }
+  .case-item a:hover .ci-title::after { transform: translateX(4px); }
+}
+.links a:active, .chip-btn:active, .theme-toggle:active { transform: scale(.97); }
+.case-item a:active, .case-nav a:active { transform: scale(.99); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
+
+  .topnav a::after { transition: transform .3s var(--ease); }
+  .case-item .ci-title::after { transition: transform .15s var(--ease); }
+  .hero-rack svg { animation: fade-in .5s var(--ease); }
+  .chip-cases { animation: rise-in .22s var(--ease); }
+  .lightbox[open] { animation: fade-in .18s var(--ease); }
+
+  /* 전/후 막대: '후'는 '전' 길이에서 시작해 실제 길이로 바뀜 */
+  .metric.wait .bar-before::before { transform: translateX(-100%); }
+  .metric.wait .bar-after::before { transform: translateX(calc(var(--from) - 100%)); }
+  .metric.play .bar-before::before { animation: bar-grow .5s var(--ease) backwards; }
+  .metric.play .bar-after::before { animation: bar-change .8s .35s var(--ease) backwards; }
+}
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes bar-grow { from { transform: translateX(-100%); } }
+@keyframes bar-change { from { transform: translateX(calc(var(--from) - 100%)); } }
+
+/* 스크롤 연동: 자바스크립트 없이 브라우저가 직접 처리하는 방식만 씀 */
+@supports (animation-timeline: view()) and (animation-range: cover) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    /* 경력 세로줄이 읽는 위치(화면 위에서 60%)까지 채워짐 */
+    .project { view-timeline: --project block; view-timeline-inset: 60% 40%; }
+    .project::before { z-index: 1; }
+    .project::after {
+      content: ""; position: absolute; left: -2px; top: 0; bottom: 0; width: 2px;
+      background: var(--accent); transform-origin: top;
+      animation: fill-y linear both; animation-timeline: --project; animation-range: cover;
+    }
+    /* 사례 페이지: 어디까지 읽었는지 위쪽 메뉴 아래 선으로 표시 */
+    .is-case .topbar::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+      background: var(--accent); transform-origin: left;
+      animation: fill-x linear both; animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes fill-y { from { transform: scaleY(0); } }
+@keyframes fill-x { from { transform: scaleX(0); } }
+
 /* 인쇄·PDF 저장: 메뉴와 버튼은 빼고, 링크 주소는 본문 링크만 */
 @media print {
   :root, :root[data-theme="dark"] { --bg: #fff; --surface: #fff; --surface-2: #f5f5f5; --text: #111; --muted: #444; --faint: #666; --line: #ddd; --accent: #1f6f5c; --accent-soft: #eef5f2; --before: #bbb; --shadow: none; color-scheme: light; }
   body { font-size: 11pt; }
-  .topbar, .theme-toggle, .skip, .case-nav, .back, .footer-links { display: none !important; }
+  .topbar, .theme-toggle, .skip, .case-nav, .back, .footer-links, .hero-rack, .skills-hint, .chip-cases { display: none !important; }
+  .metric .bar::before { transform: translateX(calc(var(--w) - 100%)) !important; animation: none !important; }
   .section, .hero { padding-top: 18px; padding-bottom: 18px; }
   .project, .case-item, .card, .metric, .tldr-item, .prose table, .prose img { break-inside: avoid; }
   h2, h3, h4 { break-after: avoid; }

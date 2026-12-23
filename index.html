@@ -13,6 +13,7 @@ layout: default
     <li><a href="https://github.com/{{ site.author.github }}">GitHub</a></li>
     <li><a href="{{ site.author.blog }}">기술 블로그</a></li>
   </ul>
+  <div class="hero-rack" id="hero-rack" aria-hidden="true"></div>
 </section>
 
 <section class="section wrap" id="side-projects">
@@ -124,15 +125,22 @@ layout: default
 <section class="section wrap" id="skills">
   <div class="section-head">
     <h2>기술</h2>
+    <p class="skills-hint" hidden>진한 글씨로 된 기술을 누르면 그 기술을 쓴 사례를 볼 수 있습니다.</p>
   </div>
   <dl class="skills">
-    <dt>Backend</dt><dd><ul class="chips"><li>Java</li><li>Spring Framework</li><li>Spring Boot</li><li>JPA</li><li>Kafka</li></ul></dd>
-    <dt>Database</dt><dd><ul class="chips"><li>Oracle</li><li>Tibero</li><li>PostgreSQL</li><li>Redis</li></ul></dd>
-    <dt>Frontend</dt><dd><ul class="chips"><li>JSP</li><li>Thymeleaf</li><li>eXBuilder6</li><li>React</li></ul></dd>
-    <dt>DevOps</dt><dd><ul class="chips"><li>Jenkins</li><li>Kubernetes(PaaS 배포)</li><li>Docker</li><li>k3d</li><li>Git</li><li>SVN</li></ul></dd>
-    <dt>관측</dt><dd><ul class="chips"><li>Prometheus</li><li>Grafana</li><li>k6</li></ul></dd>
-    <dt>AI</dt><dd><ul class="chips"><li>Claude Code</li><li>Spring AI(RAG)</li><li>Ollama</li></ul></dd>
+    <dt>Backend</dt><dd><ul class="chips">{% include chip.html name="Java" also="Spring Framework,Spring MVC" %}{% include chip.html name="Spring Framework" also="Spring MVC" %}{% include chip.html name="Spring Boot" %}{% include chip.html name="JPA" %}{% include chip.html name="Kafka" %}</ul></dd>
+    <dt>Database</dt><dd><ul class="chips">{% include chip.html name="Oracle" %}{% include chip.html name="Tibero" %}{% include chip.html name="PostgreSQL" %}{% include chip.html name="Redis" %}</ul></dd>
+    <dt>Frontend</dt><dd><ul class="chips">{% include chip.html name="JSP" %}{% include chip.html name="Thymeleaf" %}{% include chip.html name="eXBuilder6" %}{% include chip.html name="React" %}</ul></dd>
+    <dt>DevOps</dt><dd><ul class="chips">{% include chip.html name="Jenkins" %}{% include chip.html name="Kubernetes(PaaS 배포)" %}{% include chip.html name="Docker" %}{% include chip.html name="k3d" %}{% include chip.html name="Git" %}{% include chip.html name="SVN" %}</ul></dd>
+    <dt>관측</dt><dd><ul class="chips">{% include chip.html name="Prometheus" %}{% include chip.html name="Grafana" %}{% include chip.html name="k6" %}</ul></dd>
+    <dt>AI</dt><dd><ul class="chips">{% include chip.html name="Claude Code" %}{% include chip.html name="Spring AI(RAG)" also="Spring AI" %}{% include chip.html name="Ollama" %}</ul></dd>
   </dl>
+  <ul id="case-links" hidden>
+    {%- assign cases = site.cases | sort: "order" %}
+    {%- for c in cases %}
+    <li data-slug="{{ c.slug }}"><a href="{{ c.url | relative_url }}">{{ c.short }} →</a></li>
+    {%- endfor %}
+  </ul>
 </section>
 
 <section class="section wrap" id="education">
