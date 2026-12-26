@@ -309,7 +309,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .chip-btn[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 .chip-cases { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 6px; padding: 0 0 0 2px; list-style: none; font-size: 14.5px; }
 
-/* 첫 화면 터미널 그림: 코드 줄이 계속 내려가고, 마우스를 올리면 멈춤. 자바스크립트를 쓰지 않음 */
+/* 첫 화면 터미널 그림: 코드 줄이 계속 올라가고, 마우스를 올리면 멈춤. 자바스크립트를 쓰지 않음 */
 .hero { position: relative; }
 .hero-code { display: none; }
 @media (min-width: 1100px) {
@@ -339,8 +339,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
   .topnav a::after { transition: transform .3s var(--ease); }
   .case-item .ci-title::after { transition: transform .15s var(--ease); }
-  /* 324.08px = 코드 24줄 높이. 한 벌만큼 내려가면 처음과 같은 모습이라 이어져 보임 */
-  .code-lines { animation: code-down 18s linear infinite; will-change: transform; }
+  /* 324.08px = 코드 24줄 높이. 한 벌만큼 올라가면 처음과 같은 모습이라 이어져 보임 */
+  .code-lines { animation: code-up 18s linear infinite; will-change: transform; }
   .hero-code:hover .code-lines { animation-play-state: paused; }
   .chip-cases { animation: rise-in .22s var(--ease); }
   .lightbox[open] { animation: fade-in .18s var(--ease); }
@@ -351,7 +351,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   .metric.play .bar-before::before { animation: bar-grow .5s var(--ease) backwards; }
   .metric.play .bar-after::before { animation: bar-change .8s .35s var(--ease) backwards; }
 }
-@keyframes code-down { to { transform: translateY(324.08px); } }
+@keyframes code-up { from { transform: translateY(324.08px); } }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes rise-in { from { opacity: 0; transform: translateY(6px); } }
 @keyframes bar-grow { from { transform: translateX(-100%); } }
