@@ -166,28 +166,3 @@
     if (m.querySelector('.bar')) seen.observe(m);
   });
 })();
-
-// 첫 화면 선 그림. 터미널 창으로 시작하고, 누르면 서버 랙과 번갈아 바뀐다. 폰·태블릿·좁은 창에서는 파일을 아예 받지 않고, 못 받으면 빈자리로 둔다.
-(function () {
-  var box = document.getElementById('hero-figure');
-  if (!box) return;
-  var wide = window.matchMedia('(min-width: 1100px) and (hover: hover) and (pointer: fine)');
-  // 코어 4개 이하인 저사양 PC에서도 받지 않는다
-  if (!wide.matches || navigator.hardwareConcurrency <= 4) return;
-  // 본문이 다 뜬 뒤에 받아서 첫 화면 표시를 늦추지 않는다
-  window.addEventListener('load', function () {
-    var s = document.createElement('script');
-    s.src = '/assets/hairline-hero.js';
-    s.onload = function () {
-      var figures = [window.Hairline.terminal, window.Hairline.cabinet];
-      var i = 0;
-      var shown = figures[i](box);
-      box.addEventListener('click', function () {
-        shown.destroy();
-        i = (i + 1) % figures.length;
-        shown = figures[i](box);
-      });
-    };
-    document.head.appendChild(s);
-  });
-})();
