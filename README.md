@@ -14,7 +14,8 @@ Java 백엔드 개발자 김헌일의 포트폴리오 사이트입니다. → ht
 | `_includes/chip.html` | 기술 칩. 사례 `stack`과 이름을 맞춰 그 기술을 쓴 사례를 연결 (링크 이름은 사례의 `short`) |
 | `assets/style.css` | 라이트/다크, 모바일, 인쇄 스타일 |
 | `assets/site.js` | 다크 모드 전환, 그림 크게 보기, 기술 칩 → 사례 링크, 메뉴 현재 위치, 전/후 막대 움직임 |
-| `assets/hairline-cabinet.js` | 첫 화면 서버 랙 그림 ([Hairline](https://github.com/lucasmarkes/hairline), MIT). 넓은 화면에서 마우스를 쓸 때만 받음 |
+| `assets/demos.js`, `_includes/demo-*.html` | 사례 본문의 눌러 보는 그림 (Kafka, 캐시, 리뷰 에이전트). front matter에 `demos: true`인 사례만 받음 |
+| `assets/hairline-hero.js` | 첫 화면 터미널·서버 랙 그림 ([Hairline](https://github.com/lucasmarkes/hairline), MIT). 넓은 화면에서 마우스를 쓸 때만 받음 |
 | `assets/cases/` | 사례 이미지 (WebP) |
 | `assets/og.png` | 링크 공유 미리보기 이미지 (1200×630) |
 | `404.html`, `robots.txt` | 없는 주소 안내, 검색 엔진 안내 (`sitemap.xml`은 jekyll-sitemap이 만듦) |

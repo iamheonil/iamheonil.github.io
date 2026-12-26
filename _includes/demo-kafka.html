@@ -1,0 +1,9 @@
+{%- comment -%} 실측: surge-alimi loadtest/results/2026-12-15-kafka.md (알림 30개, 90초 멈춤, 직접 보내면 6~9번째가 사라짐). 움직임은 assets/demos.js {%- endcomment -%}
+<div class="demo" id="demo-kafka" role="group" aria-label="웹 서버 멈춰 보기" hidden>
+<div class="demo-head"><strong>직접 멈춰 보기</strong><span class="demo-state" data-state="on">웹 서버 켜짐</span></div>
+<div class="lane" data-lane="direct"><p class="lane-name">봇 → 웹 직접</p><div class="cells" aria-hidden="true"></div><p class="lane-count"></p></div>
+<div class="lane" data-lane="kafka"><p class="lane-name">봇 → Kafka → 웹</p><div class="cells" aria-hidden="true"></div><p class="lane-count"></p></div>
+<p class="legend" aria-hidden="true"><span><i class="cell got"></i>도착</span><span><i class="cell wait"></i>기다리는 중</span><span><i class="cell lost"></i>사라짐</span></p>
+<div class="demo-foot"><button type="button" class="btn">웹 서버 90초 멈추기</button><span class="demo-msg" aria-live="polite">네모 하나가 알림 하나입니다.</span></div>
+<p class="demo-note">위 표의 90초 실험을 약 7초로 줄여서 다시 보여 줍니다.</p>
+</div>

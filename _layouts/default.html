@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
   <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+  {% if page.demos %}<script src="{{ '/assets/demos.js' | relative_url }}" defer></script>{% endif %}
   {% if page.url == "/" %}
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"{{ site.author.name }}","jobTitle":"Java 백엔드 개발자","url":"{{ site.url }}","email":"mailto:{{ site.author.email }}","sameAs":["https://github.com/{{ site.author.github }}","{{ site.author.blog }}"],"knowsAbout":["Java","Spring Boot","PostgreSQL","Oracle","부하 테스트","웹 보안"]}

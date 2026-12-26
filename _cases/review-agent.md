@@ -2,6 +2,7 @@
 order: 0.6
 title: PR을 팀 표준으로 점검하는 리뷰 에이전트를 만들고, 숫자가 부풀지 않았는지 다시 쟀습니다
 short: Spring PR 리뷰 에이전트
+demos: true
 project: 개인 프로젝트
 period: 2026.12 ~
 summary: PR이 올라오면 바뀐 코드에 맞는 표준 규칙을 찾아 AI가 위반을 짚고, 그 지적을 코드로 다시 확인해 PR 코멘트로 남기는 에이전트입니다. 고칠 때 본 케이스에서만 좋았던 숫자를 처음 보는 케이스로 다시 확인했습니다.
@@ -52,6 +53,8 @@ metrics:
 <p class="caption">그림을 누르면 크게 볼 수 있습니다 (휴대폰에서는 옆으로 밀어서 보기). 닫기(✕)나 ESC, 바깥을 누르면 돌아옵니다.</p>
 
 <ul class="flow"><li>PR 웹훅</li><li>작업 큐</li><li>Diff 분석</li><li>표준 규칙 검색(RAG)</li><li>AI 판정</li><li>근거 재확인</li><li>영향도·관련 테스트</li><li>PR 코멘트</li></ul>
+
+{% include demo-review.html %}
 
 - **작업 큐는 DB 하나로**: PostgreSQL 테이블에서 `FOR UPDATE SKIP LOCKED`로 꺼내, 워커를 여러 대 띄워도 같은 PR을 두 번 처리하지 않습니다. Kafka나 Redis 없이 재시도와 멈춘 작업 회수까지 해결했습니다.
 - **단계별 상태 저장**: 단계마다 결과를 저장해, 코멘트 등록에서 실패해도 다시 돌 때 LLM 판정과 테스트는 반복하지 않습니다.

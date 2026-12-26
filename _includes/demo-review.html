@@ -1,0 +1,22 @@
+{%- comment -%} 샘플 PR: spring-review-agent samples/cases/10-discount-bug, 기록: docs/eval/2026-12-04-1, -2. 자바스크립트가 꺼져 있으면 여섯 단계가 모두 펼쳐져 보임 {%- endcomment -%}
+<div class="demo" id="demo-review" role="group" aria-label="샘플 PR 하나 따라가기">
+<div class="demo-head"><strong>샘플 PR 하나 따라가기</strong></div>
+<div class="steps" hidden></div>
+<ol class="panels">
+<li data-name="바뀐 코드"><p>누군가 VIP 할인율을 10%에서 15%로 잘못 바꾼 PR입니다. 바뀐 파일과 줄 번호를 뽑습니다.</p>
+<pre class="diff"><code><span class="ln">PriceCalculator.java 16번째 줄</span>
+<span class="del">- return base * 10 / 100;</span>
+<span class="add">+ return base * 15 / 100;</span></code></pre></li>
+<li data-name="규칙 찾기"><p>표준 규칙 12개 중에서, 바뀐 코드와 비슷하고 이 계층에 적용되는 규칙 5개만 골라 AI에게 줍니다.</p></li>
+<li data-name="AI 판정"><p>AI가 한 건을 지적했습니다. 그런데 이 줄은 할인을 계산할 뿐, 로그를 남기지 않습니다. 잘못된 지적입니다.</p>
+<p class="finding"><strong>LOG-001</strong> 로그에 비밀번호·토큰·개인정보를 남기지 않는다 <span>16번째 줄</span></p></li>
+<li data-name="근거 재확인"><p>코드가 그 줄에 <code>log.info</code> 같은 로그 호출이 정말 있는지 확인합니다. 없으니 지적을 뺍니다. 이 확인을 넣기 전에는 이 지적이 그대로 남았습니다.</p>
+<p class="finding dropped"><strong>LOG-001</strong> <s>로그에 비밀번호·토큰·개인정보를 남기지 않는다</s> <span>뺌</span></p></li>
+<li data-name="관련 테스트"><p>바뀐 클래스의 테스트만 돌립니다. VIP가 2만 원어치를 사면 18,000원이어야 하는데 17,000원이 나와 실패했고, AI가 원인으로 16번째 줄을 짚었습니다.</p>
+<p class="finding"><strong>실패</strong> <code>vipGetsTenPercentDiscount</code></p></li>
+<li data-name="PR 코멘트"><p>결과를 PR 코멘트 하나로 정리합니다. 규칙은 어기지 않았지만 할인 금액이 틀렸다는 것을 알 수 있습니다. 머지할지는 사람이 정합니다.</p>
+<p class="finding">표준 위반 없음 · 관련 테스트 <strong>실패</strong></p></li>
+</ol>
+<div class="demo-foot" hidden><button type="button" class="btn">다음 단계</button><button type="button" class="btn-sub">이전</button></div>
+<p class="demo-note">측정에 쓴 샘플 PR의 실제 기록을 정리한 것입니다.</p>
+</div>

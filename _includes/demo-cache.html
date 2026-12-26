@@ -1,0 +1,8 @@
+{%- comment -%} 실측: surge-alimi loadtest/results/2026-12-06.md "캐시 전/후" 표. 움직임은 assets/demos.js {%- endcomment -%}
+<div class="demo" id="demo-cache" role="group" aria-label="캐시 켜고 끄기" hidden>
+<div class="demo-head"><strong>직접 기다려 보기</strong><button type="button" class="switch" role="switch" aria-checked="false"><span class="switch-track" aria-hidden="true"></span>캐시</button></div>
+<div class="wait-row"><div class="wait-track" aria-hidden="true"><span class="wait-bar"></span></div><span class="wait-time">0.0초</span></div>
+<dl class="demo-facts"><div><dt>1초에 처리한 요청</dt><dd data-off="335~341건" data-on="400건">335~341건</dd></div><div><dt>DB 커넥션을 기다리는 요청</dt><dd data-off="약 2,000개" data-on="0개">약 2,000개</dd></div></dl>
+<div class="demo-foot"><button type="button" class="btn">요청 보내기</button><span class="demo-msg" aria-live="polite">캐시를 끈 상태입니다.</span></div>
+<p class="demo-note">초당 400건을 걸었을 때의 p95(요청 100개 중 95개가 이 시간 안에 끝남)를 실제 시간 그대로 보여 줍니다.</p>
+</div>
