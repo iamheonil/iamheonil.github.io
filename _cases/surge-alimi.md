@@ -7,7 +7,7 @@ project: 개인 프로젝트
 period: 2026.12 ~ 운영 중
 summary: 미국 소형주 중 거래량이 갑자기 터진 종목을 몇 초 안에 알려 주는 웹 서비스입니다. 텔레그램 방에서만 보던 제 알림 봇을 누구나 볼 수 있는 사이트로 만들었고, 오라클 클라우드 무료 서버 한 대에서 봇과 함께 운영하고 있습니다.
 highlight: 하루 방문자 약 1,200명
-stack: [Java 21, Spring Boot 4, 가상 스레드, JPA, PostgreSQL, Redis, Kafka, SSE, Web Push, Docker Compose, k3d, Caddy, Cloudflare, k6, Prometheus, Grafana, Python]
+stack: [Java 21 (실행 25), Spring Boot 4, 가상 스레드, JPA, PostgreSQL, Redis, Kafka, SSE, Web Push, Docker Compose, k3d, Caddy, Cloudflare, k6, Prometheus, Grafana, Python]
 link:
   label: 서비스 열어 보기
   url: https://surge-alimi.live
