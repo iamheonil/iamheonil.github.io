@@ -16,10 +16,7 @@ tldr:
     text: 메인을 열 때 간행물 조회가 없어졌고, 바꾼 뒤 약 1년간 관련 문제가 없었습니다.
 metrics:
   - label: 메인 노출 간행물
-    before: 7
-    after: 11
-    before_text: 7종
-    after_text: 11종
+    value: 7종 → 11종
   - label: 메인을 열 때 간행물 조회
     value: 0회
     note: 기존에는 간행물마다 조회 로직을 따로 실행

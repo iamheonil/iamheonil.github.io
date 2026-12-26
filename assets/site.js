@@ -32,7 +32,7 @@
 
 // 사례 본문 그림을 누르면 화면 위에 크게 띄운다. 닫기 버튼, ESC, 바깥 누르기, 뒤로 가기로 닫힌다.
 (function () {
-  var imgs = document.querySelectorAll('.prose img');
+  var imgs = document.querySelectorAll('.prose img, .shots img');
   if (!imgs.length || typeof HTMLDialogElement !== 'function') return;
 
   var dlg = document.createElement('dialog');
@@ -43,9 +43,10 @@
   var big = dlg.querySelector('img');
   var pushed = false;
 
-  function open(src, alt) {
+  function open(src, alt, tall) {
     big.src = src;
     big.alt = alt || '';
+    big.className = tall ? 'tall' : '';
     dlg.showModal();
     document.documentElement.classList.add('lightbox-open');
     history.pushState({ lightbox: true }, '');
@@ -72,7 +73,7 @@
     target.classList.add('zoomable');
     target.addEventListener('click', function (e) {
       e.preventDefault();
-      open(link ? link.href : (img.currentSrc || img.src), img.alt);
+      open(link ? link.href : (img.currentSrc || img.src), img.alt, img.height > img.width);
     });
   });
 })();
@@ -164,5 +165,17 @@
   }, { threshold: 0.6 });
   document.querySelectorAll('.metric').forEach(function (m) {
     if (m.querySelector('.bar')) seen.observe(m);
+  });
+})();
+
+// 인쇄할 때는 접어 둔 내용도 모두 펼친다.
+(function () {
+  var opened = [];
+  window.addEventListener('beforeprint', function () {
+    opened = [].slice.call(document.querySelectorAll('.fold:not([open])'));
+    opened.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener('afterprint', function () {
+    opened.forEach(function (d) { d.open = false; });
   });
 })();

@@ -22,21 +22,24 @@ layout: default
     <p>업무에서 생긴 질문을 개인 프로젝트로 이어가거나, 직접 써보고 싶은 서비스를 만들고 있습니다.</p>
   </div>
   <ul class="case-list">
-    <li class="case-item">
-      <a href="{{ '/cases/surge-alimi/' | relative_url }}">
-        <span class="ci-meta">개인 프로젝트 · 운영 중</span>
-        <span class="ci-title">급등주 알리미</span>
-        <span class="ci-sum">급등주 알리미는 미국 소형주의 거래량 급등을 몇 초 안에 알려 주는 서비스입니다. 무료 서버 한 대에서 봇과 함께 운영하며, 부하 테스트로 찾은 병목을 고치고 배포 중 사라지던 알림을 Kafka로 0개까지 줄였습니다.</span>
-        <span class="ci-hl">하루 방문자 약 1,200명</span>
-      </a>
+    <li class="case-item has-shot">
+      <div class="ci-main">
+        <p class="ci-meta">개인 프로젝트 · 운영 중</p>
+        <h3 class="ci-title"><a href="{{ '/cases/surge-alimi/' | relative_url }}">급등주 알리미</a></h3>
+        <p class="ci-sum">급등주 알리미는 미국 소형주의 거래량 급등을 몇 초 안에 알려 주는 서비스입니다. 무료 서버 한 대에서 봇과 함께 운영하며, 부하 테스트로 찾은 병목을 고치고 배포 중 사라지던 알림을 Kafka로 0개까지 줄였습니다.</p>
+        <p class="ci-hl">하루 방문자 약 1,200명</p>
+        <a class="btn-sub" href="https://surge-alimi.live" target="_blank" rel="noopener">서비스 열어 보기 ↗</a>
+      </div>
+      <div class="ci-shot"><img src="{{ '/assets/cases/surge-alimi-feed.webp' | relative_url }}" alt="급등주 알리미 폰 화면. 지금 제일 센 종목과 방금 올라온 알림 카드가 보임" width="780" height="1560" loading="lazy" decoding="async"></div>
     </li>
     <li class="case-item">
-      <a href="{{ '/cases/review-agent/' | relative_url }}">
-        <span class="ci-meta">개인 프로젝트 · 개발 중</span>
-        <span class="ci-title">Spring PR 리뷰 에이전트</span>
-        <span class="ci-sum">PR이 올라오면 바뀐 코드에 맞는 표준 규칙을 찾아 AI가 위반을 짚고, 그 지적을 코드로 다시 확인해 PR 코멘트로 남깁니다. 고칠 때 안 본 PR 20건으로 다시 재서 숫자가 부풀지 않았는지 확인했습니다.</span>
-        <span class="ci-hl">재현율 88.2% · 정밀도 93.8%</span>
-      </a>
+      <div class="ci-main">
+        <p class="ci-meta">개인 프로젝트 · 개발 중</p>
+        <h3 class="ci-title"><a href="{{ '/cases/review-agent/' | relative_url }}">Spring PR 리뷰 에이전트</a></h3>
+        <p class="ci-sum">PR이 올라오면 바뀐 코드에 맞는 표준 규칙을 찾아 AI가 위반을 짚고, 그 지적을 코드로 다시 확인해 PR 코멘트로 남깁니다. 고칠 때 안 본 PR 20건으로 다시 재서 숫자가 부풀지 않았는지 확인했습니다.</p>
+        <p class="ci-hl">재현율 88.2% · 정밀도 93.8%</p>
+        <a class="btn-sub" href="https://github.com/iamheonil/spring-review-agent" target="_blank" rel="noopener">GitHub에서 코드 보기 ↗</a>
+      </div>
     </li>
   </ul>
 </section>
@@ -163,6 +166,6 @@ layout: default
     <h3>사용자가 늘어도 안정적으로 동작하는 서비스를 맡고 싶습니다</h3>
     <p>지금까지는 공공기관과 대학에서 정해진 이용자가 쓰는 시스템을 개발했습니다. 다음에는 사용자가 늘 때 서비스가 어떻게 버티는지 직접 확인하고, 트래픽과 운영 문제를 해결하는 일을 맡고 싶습니다.</p>
     <p>그 준비로 혼자 쓰던 주식 알림 봇을 웹 서비스로 옮기고, 직접 부하를 걸어 봤습니다. 재 보기 전에는 몰랐던 DB 커넥션 대기 줄과 가상 스레드 교착을 겪고 고쳤고, 지금은 하루 방문자 약 1,200명 규모로 운영하고 있습니다. 배포 중에 알림이 사라지는 걸 재서 Kafka로 없앴고, 앱을 두 대로 늘리면 무엇이 깨지는지 직접 띄워 보고 Redis로 고쳤습니다. 큰 서비스에서도 "넘치면 어디서 무너지나"를 먼저 재 보고 고치는 습관을 가져가고 싶습니다.</p>
-    <a class="more" href="{{ '/cases/surge-alimi/' | relative_url }}">급등주 알리미 →</a>
+    <p class="card-links"><a class="btn" href="mailto:{{ site.author.email }}">이메일 보내기</a><a href="{{ '/cases/surge-alimi/' | relative_url }}">급등주 알리미 →</a></p>
   </article>
 </section>

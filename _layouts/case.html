@@ -17,10 +17,20 @@ layout: default
     <p class="eyebrow">{{ page.project }} · {{ page.period }}</p>
     <h1>{{ page.title }}</h1>
     <p class="lead">{{ page.summary }}</p>
+    {% if page.link %}
+    <p class="case-link"><a class="btn" href="{{ page.link.url }}" target="_blank" rel="noopener">{{ page.link.label }} ↗</a>{% if page.link.note %}<span>{{ page.link.note }}</span>{% endif %}</p>
+    {% endif %}
     {% if page.stack %}
     <ul class="chips">{% for s in page.stack %}<li>{{ s }}</li>{% endfor %}</ul>
     {% endif %}
   </header>
+
+  {% if page.shots %}
+  <figure class="shots">
+    {% for s in page.shots %}<img{% if s.show %} class="on-{{ s.show }}"{% endif %} src="{{ s.src | prepend: '/assets/cases/' | relative_url }}" alt="{{ s.alt }}" width="{{ s.w }}" height="{{ s.h }}" style="--r: {{ s.w | times: 1.0 | divided_by: s.h }}" loading="lazy" decoding="async">{% endfor %}
+    <figcaption>{{ page.shots_note }}</figcaption>
+  </figure>
+  {% endif %}
 
   {% if page.tldr %}
   <section class="tldr" aria-label="요약">

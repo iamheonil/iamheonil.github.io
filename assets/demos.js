@@ -160,3 +160,39 @@
   steps.hidden = foot.hidden = false;
   show(0);
 })();
+
+// 접수번호 바꿔 보기: 본인 확인을 끄고 켰을 때 남의 지원서가 열리는지 보여 준다. 내용은 지어낸 예시.
+(function () {
+  var box = document.getElementById('demo-owner');
+  if (!box) return;
+  var DOCS = [
+    ['김가온', '전산직', '010-0000-1024'],
+    ['이나래', '행정직', '010-0000-1025'],
+    ['박다온', '시설직', '010-0000-1026']
+  ];
+  var sw = box.querySelector('.switch');
+  var doc = box.querySelector('.owner-doc');
+  var cells = doc.querySelectorAll('dd');
+  var msg = box.querySelector('.demo-msg');
+  var steps = box.querySelectorAll('.step');
+  var on = false;
+  var now = 0;
+
+  function draw() {
+    var mine = now === 0;
+    var state = mine ? 'mine' : on ? 'blocked' : 'leaked';
+    sw.setAttribute('aria-checked', String(on));
+    steps.forEach(function (b, i) {
+      if (i === now) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+    doc.setAttribute('data-state', state);
+    cells.forEach(function (c, i) { c.textContent = state === 'blocked' ? '볼 수 없음' : DOCS[now][i]; });
+    msg.textContent = mine ? '내 지원서라서 열립니다. 다른 번호로 바꿔 보세요.'
+      : on ? '내 지원서가 아니라서 막습니다. 번호를 바꿔도 열리지 않습니다.'
+        : '남의 지원서가 열렸습니다. 이제 본인 확인을 켜 보세요.';
+  }
+  sw.addEventListener('click', function () { on = !on; draw(); });
+  steps.forEach(function (b, i) { b.addEventListener('click', function () { now = i; draw(); }); });
+  draw();
+  box.hidden = false;
+})();

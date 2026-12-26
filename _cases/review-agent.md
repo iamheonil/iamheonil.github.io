@@ -8,6 +8,15 @@ period: 2026.12 ~
 summary: PR이 올라오면 바뀐 코드에 맞는 표준 규칙을 찾아 AI가 위반을 짚고, 그 지적을 코드로 다시 확인해 PR 코멘트로 남기는 에이전트입니다. 고칠 때 본 케이스에서만 좋았던 숫자를 처음 보는 케이스로 다시 확인했습니다.
 highlight: 처음 보는 PR 20개 · 재현율 88.2% · 정밀도 93.8%
 stack: [Java 21, Spring Boot, Spring AI, PostgreSQL + pgvector, JavaParser, LangGraph, n8n, Ollama, React, Testcontainers]
+link:
+  label: GitHub에서 코드 보기
+  url: https://github.com/iamheonil/spring-review-agent
+shots:
+  - src: review-agent-eval.webp
+    alt: 리뷰 에이전트의 정확도 측정 화면. 측정 5번의 재현율과 정밀도가 꺾은선과 표로 보임
+    w: 1920
+    h: 1256
+shots_note: 정확도 측정 화면입니다. 저장소에 공개한 측정 기록 5번을 넣어 띄웠고, 4번이 처음 보는 PR 20개로 잰 결과입니다. 그림을 누르면 크게 볼 수 있습니다.
 tldr:
   - label: 계기
     text: 회사는 인터넷이 막힌 환경이라 AI를 업무 시스템에 붙여 볼 수 없었습니다. 그래서 개인 프로젝트로, 공개된 자료만 써서 만들었습니다. 인터넷 없이 내 PC의 모델로도 돌아갑니다.
@@ -123,5 +132,3 @@ metrics:
 - 실제 저장소 PR에 코멘트를 남기는 것까지 끝까지 돌려 보기
 - 새 규칙 17개로 다시 재기 (한도 대기를 고친 뒤)
 - "목록 건수 제한"처럼 단서를 붙이기 어려운 판단형 규칙을 어떻게 검증할지
-
-[GitHub 저장소 →](https://github.com/iamheonil/spring-review-agent)
